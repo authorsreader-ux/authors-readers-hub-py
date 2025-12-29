@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block title %}eBook Hub - Unlimited Reading Across All Devices{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 pt-20 pb-32 sm:pt-32 sm:pb-40">
+    <!-- Background decoration -->
+    <div class="absolute top-0 right-0 -mr-40 -mt-40 w-80 h-80 bg-primary opacity-5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 -ml-40 -mb-40 w-80 h-80 bg-secondary opacity-5 rounded-full blur-3xl"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left content -->
+            <div class="space-y-6 animate-fade-in">
+                <div>
+                    <h1 class="text-5xl sm:text-6xl font-heading font-bold bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent mb-4">
+                        Read Unlimited Books
+                    </h1>
+                    <p class="text-xl text-slate-600 dark:text-slate-300">
+                        Discover millions of eBooks across every genre. Read on any device, anytime, anywhere.
+                    </p>
+                </div>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="/library" class="px-8 py-3 bg-primary text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all inline-flex items-center justify-center">
+                        Start Reading Free
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <a href="/subscription" class="px-8 py-3 border-2 border-primary text-primary dark:text-blue-400 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all inline-flex items-center justify-center">
+                        See Plans
+                    </a>
+                </div>
+                
+                <!-- Trust signals -->
+                <div class="flex flex-wrap gap-6 pt-6">
+                    <div class="text-sm">
+                        <div class="font-bold text-lg text-slate-900 dark:text-white">2M+</div>
+                        <div class="text-slate-600 dark:text-slate-400">Books Available</div>
+                    </div>
+                    <div class="text-sm">
+                        <div class="font-bold text-lg text-slate-900 dark:text-white">500K+</div>
+                        <div class="text-slate-600 dark:text-slate-400">Active Readers</div>
+                    </div>
+                    <div class="text-sm">
+                        <div class="font-bold text-lg text-slate-900 dark:text-white">4.8★</div>
+                        <div class="text-slate-600 dark:text-slate-400">User Rating</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right image/illustration -->
+            <div class="relative hidden md:flex items-center justify-center">
+                <div class="w-80 h-96 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl blur-2xl absolute"></div>
+                <div class="relative z-10 space-y-4">
+                    <div class="flex gap-4">
+                        <img src="https://covers.openlibrary.org/b/id/7995356-M.jpg" alt="The Midnight Library" class="w-32 h-48 rounded-xl shadow-2xl transform hover:scale-105 transition-transform object-cover">
+                        <img src="https://covers.openlibrary.org/b/id/8415671-M.jpg" alt="Lessons in Chemistry" class="w-32 h-48 rounded-xl shadow-2xl transform hover:scale-105 transition-transform mt-8 object-cover">
+                    </div>
+                    <div class="flex gap-4">
+                        <img src="https://covers.openlibrary.org/b/id/8215020-M.jpg" alt="Tomorrow and Tomorrow and Tomorrow" class="w-32 h-48 rounded-xl shadow-2xl transform hover:scale-105 transition-transform mt-8 object-cover">
+                        <img src="https://covers.openlibrary.org/b/id/8227819-M.jpg" alt="The Housemaid" class="w-32 h-48 rounded-xl shadow-2xl transform hover:scale-105 transition-transform object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-animate>
+            <h2 class="text-4xl font-heading font-bold mb-4">Why Choose eBook Hub?</h2>
+            <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                Everything you need for the ultimate reading experience
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8" data-animate>
+            <!-- Feature 1 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Personalized Library</h3>
+                <p class="text-slate-600 dark:text-slate-400">AI-powered recommendations based on your reading habits and preferences.</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
+                    <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1m2-1v2.5M4 7l2 1m-2-1l2-1m-2 1v2.5"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">All Devices</h3>
+                <p class="text-slate-600 dark:text-slate-400">Seamlessly sync your reading progress across phones, tablets, and computers.</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-success/20 transition-colors">
+                    <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Offline Reading</h3>
+                <p class="text-slate-600 dark:text-slate-400">Download books and read without an internet connection.</p>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Adjustable Reading</h3>
+                <p class="text-slate-600 dark:text-slate-400">Customize fonts, themes, brightness for comfortable reading anywhere.</p>
+            </div>
+            
+            <!-- Feature 5 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/20 transition-colors">
+                    <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 0a3 3 0 11-6 0 3 3 0 016 0zM9 20H4v-2a6 6 0 0112 0v2H9z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Community</h3>
+                <p class="text-slate-600 dark:text-slate-400">Share reviews, join reading clubs, and connect with fellow book lovers.</p>
+            </div>
+            
+            <!-- Feature 6 -->
+            <div class="p-8 rounded-xl bg-slate-50 dark:bg-slate-800 hover:shadow-lg transition-shadow group">
+                <div class="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-success/20 transition-colors">
+                    <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Best Value</h3>
+                <p class="text-slate-600 dark:text-slate-400">Unlimited reading for less than the cost of a single paperback.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Book Carousel Section -->
+<section class="py-20 bg-slate-50 dark:bg-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12" data-animate>
+            <h2 class="text-4xl font-heading font-bold mb-2">Featured Books</h2>
+            <p class="text-slate-600 dark:text-slate-400">Trending and bestselling titles this week</p>
+        </div>
+        
+        <div class="flex overflow-x-auto gap-6 pb-4 snap-x snap-mandatory scroll-smooth" data-animate>
+            <!-- Book Card 1 -->
+            <div class="flex-shrink-0 w-48 snap-center group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl mb-4 h-64 shadow-lg group-hover:shadow-xl transition-shadow">
+                    <img src="https://covers.openlibrary.org/b/id/7995356-M.jpg" alt="The Midnight Library" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="font-bold text-sm line-clamp-2">The Midnight Library</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Matt Haig</p>
+                <div class="flex items-center gap-1 mt-2">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span class="text-xs text-slate-600 dark:text-slate-400">(2.4K)</span>
+                </div>
+            </div>
+            
+            <!-- Book Card 2 -->
+            <div class="flex-shrink-0 w-48 snap-center group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl mb-4 h-64 shadow-lg group-hover:shadow-xl transition-shadow">
+                    <img src="https://covers.openlibrary.org/b/id/8415671-M.jpg" alt="Lessons in Chemistry" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="font-bold text-sm line-clamp-2">Lessons in Chemistry</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Bonnie Garmus</p>
+                <div class="flex items-center gap-1 mt-2">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span class="text-xs text-slate-600 dark:text-slate-400">(1.8K)</span>
+                </div>
+            </div>
+            
+            <!-- Book Card 3 -->
+            <div class="flex-shrink-0 w-48 snap-center group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl mb-4 h-64 shadow-lg group-hover:shadow-xl transition-shadow">
+                    <img src="https://covers.openlibrary.org/b/id/8215020-M.jpg" alt="Tomorrow and Tomorrow and Tomorrow" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="font-bold text-sm line-clamp-2">Tomorrow, and Tomorrow</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Tom Stoppard</p>
+                <div class="flex items-center gap-1 mt-2">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span class="text-xs text-slate-600 dark:text-slate-400">(956)</span>
+                </div>
+            </div>
+            
+            <!-- Book Card 4 -->
+            <div class="flex-shrink-0 w-48 snap-center group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl mb-4 h-64 shadow-lg group-hover:shadow-xl transition-shadow">
+                    <img src="https://covers.openlibrary.org/b/id/8227819-M.jpg" alt="The Housemaid" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="font-bold text-sm line-clamp-2">The Housemaid</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Freida McFadden</p>
+                <div class="flex items-center gap-1 mt-2">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span class="text-xs text-slate-600 dark:text-slate-400">(3.2K)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-20 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-animate>
+            <h2 class="text-4xl font-heading font-bold mb-4">Simple, Transparent Pricing</h2>
+            <p class="text-xl text-slate-600 dark:text-slate-400">Choose the plan that fits your reading needs</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 mb-12" data-animate>
+            <!-- Free Plan -->
+            <div class="p-8 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
+                <h3 class="text-2xl font-bold mb-2">Free</h3>
+                <p class="text-slate-600 dark:text-slate-400 mb-6">Perfect for casual readers</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold">$0</span>
+                    <span class="text-slate-600 dark:text-slate-400">/month</span>
+                </div>
+                <button class="w-full py-2 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors mb-6">
+                    Get Started
+                </button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>5 books/month</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Basic reading tools</span>
+                    </li>
+                    <li class="flex items-center gap-3 opacity-50">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Offline reading</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Premium Plan (Most Popular) -->
+            <div class="relative p-8 rounded-xl bg-gradient-to-br from-primary to-secondary shadow-xl hover:shadow-2xl transition-shadow border-2 border-primary text-white">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary px-4 py-1 rounded-full text-sm font-bold whitespace-nowrap">
+                    Most Popular
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                <p class="opacity-90 mb-6">Perfect for book lovers</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold">$9.99</span>
+                    <span class="opacity-75">/month</span>
+                </div>
+                <button class="w-full py-2 bg-white text-primary rounded-lg font-semibold hover:bg-slate-100 transition-colors mb-6">
+                    Subscribe Now
+                </button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Unlimited books</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Offline reading</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Ad-free experience</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="p-8 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
+                <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                <p class="text-slate-600 dark:text-slate-400 mb-6">For teams and organizations</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold">Custom</span>
+                    <span class="text-slate-600 dark:text-slate-400">/month</span>
+                </div>
+                <button class="w-full py-2 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors mb-6">
+                    Contact Sales
+                </button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Unlimited users</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Admin dashboard</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Dedicated support</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-slate-50 dark:bg-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-animate>
+            <h2 class="text-4xl font-heading font-bold mb-4">Loved by Readers Worldwide</h2>
+            <p class="text-xl text-slate-600 dark:text-slate-400">See what our community says</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8" data-animate>
+            <!-- Testimonial 1 -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-xl shadow">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 mb-4">"Finally, I can carry my entire library with me. The reading experience is smooth and the features are incredibly useful."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Johnson&background=3B82F6&color=fff" alt="Sarah Johnson" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-bold text-sm">Sarah Johnson</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Avid Reader</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-xl shadow">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 mb-4">"The dark mode and font customization saved my eyes. I can read for hours without any strain now."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=8B5CF6&color=fff" alt="Michael Chen" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-bold text-sm">Michael Chen</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Tech Writer</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="p-6 bg-white dark:bg-slate-900 rounded-xl shadow">
+                <div class="flex gap-1 mb-4">
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                    <span class="text-yellow-400">★</span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 mb-4">"The personalized recommendations are spot-on. I've discovered so many new authors I love."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Emma+Davis&background=10B981&color=fff" alt="Emma Davis" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-bold text-sm">Emma Davis</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Book Blogger</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
+        <h2 class="text-4xl font-heading font-bold mb-6">Ready to Start Reading?</h2>
+        <p class="text-xl opacity-90 mb-8 max-w-2xl mx-auto">Join 500K+ readers enjoying unlimited access to millions of eBooks</p>
+        <a href="/library" class="inline-flex items-center gap-2 bg-white text-primary px-8 py-3 rounded-lg font-bold hover:shadow-lg transition-shadow">
+            Start Free Trial
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+        </a>
+    </div>
+</section>
+{% endblock %}

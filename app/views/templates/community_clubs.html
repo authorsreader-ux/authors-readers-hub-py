@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Book Clubs{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <!-- Hero Section -->
+    <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Find Your Reading Community</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">Join book clubs, discuss favorites, and connect with fellow readers</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto mb-8">
+                <input type="text" placeholder="Search book clubs by name or topic..." class="flex-1 px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium">
+                    Create Club
+                </button>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap gap-2 items-center">
+                <span class="text-gray-600 dark:text-gray-400">Filter:</span>
+                <button class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-4 py-2 rounded-full text-sm font-medium">
+                    Public
+                </button>
+                <button class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600">
+                    Active
+                </button>
+                <button class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600">
+                    Recommended
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Book Clubs Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Club Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">
+                <!-- Club Header Image -->
+                <div class="h-40 bg-gradient-to-br from-purple-400 to-pink-600 relative">
+                    <button class="absolute top-3 right-3 bg-white dark:bg-gray-800 rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6">
+                    <!-- Club Info -->
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Sci-Fi Readers</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">A community for science fiction enthusiasts. Discussing everything from space opera to dystopian futures.</p>
+
+                    <!-- Members Info -->
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="flex -space-x-2">
+                            <img src="https://via.placeholder.com/24" alt="Member" class="w-6 h-6 rounded-full border-2 border-white">
+                            <img src="https://via.placeholder.com/24" alt="Member" class="w-6 h-6 rounded-full border-2 border-white">
+                            <img src="https://via.placeholder.com/24" alt="Member" class="w-6 h-6 rounded-full border-2 border-white">
+                        </div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">1,234 members</span>
+                    </div>
+
+                    <!-- Current Book -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3 mb-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Currently Reading</p>
+                        <p class="font-semibold text-gray-900 dark:text-white text-sm">Dune</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Frank Herbert</p>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs">#SciFi</span>
+                        <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs">#Space</span>
+                    </div>
+
+                    <!-- Actions -->
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium text-sm transition-colors">
+                        Join Club
+                    </button>
+                </div>
+            </div>
+
+            <!-- More clubs would go here -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-lg transition-shadow overflow-hidden">
+                <div class="h-40 bg-gradient-to-br from-blue-400 to-teal-500"></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Mystery Lovers</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Unraveling the best mysteries and thrillers one book at a time.</p>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">856 members</span>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-3 mb-4">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Currently Reading</p>
+                        <p class="font-semibold text-gray-900 dark:text-white text-sm">The Thursday Murder Club</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">Richard Osman</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs">#Mystery</span>
+                        <span class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs">#Thriller</span>
+                    </div>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg font-medium text-sm transition-colors">
+                        Join Club
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center mt-12">
+            <button class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white px-6 py-3 rounded-lg font-medium">
+                Load More Clubs
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

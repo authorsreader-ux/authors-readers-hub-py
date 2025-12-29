@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <!-- Profile Header -->
+    <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <!-- Cover Photo -->
+        <div class="h-48 bg-gradient-to-r from-blue-500 to-purple-600 relative">
+            <button class="absolute top-4 right-4 bg-gray-800 hover:bg-gray-900 text-white p-2 rounded-full opacity-70 hover:opacity-100">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+            <!-- Profile Info Section -->
+            <div class="flex flex-col sm:flex-row sm:items-end sm:space-x-6 -mt-24 relative z-10">
+                <!-- Avatar -->
+                <img src="https://via.placeholder.com/140" alt="Profile avatar" class="w-32 h-32 rounded-full border-4 border-white dark:border-gray-800 bg-white dark:bg-gray-700">
+                
+                <!-- Profile Details -->
+                <div class="mt-6 sm:mt-0 flex-1">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">John Doe</h1>
+                        <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-sm">✓ Verified</span>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-400">@johndoe</p>
+                    <p class="mt-2 text-gray-700 dark:text-gray-300">Avid reader, book lover, and occasional book reviewer. Always looking for the next great story.</p>
+                    
+                    <div class="flex flex-wrap items-center gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
+                        <span>📍 San Francisco, CA</span>
+                        <span>🔗 johnreads.com</span>
+                        <span>📅 Joined March 2023</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 sm:mt-0 flex space-x-3">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium">
+                        Follow
+                    </button>
+                    <button class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-900 dark:text-white px-4 py-2 rounded-lg">
+                        ...
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-4 gap-4 mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">42</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Books Read</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">156</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Reviews</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">1.2K</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Followers</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">543</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Following</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-16 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8">
+                <a href="#activity" class="border-b-2 border-blue-500 text-blue-600 dark:text-blue-400 px-1 py-4 font-medium text-sm">
+                    Activity
+                </a>
+                <a href="#reviews" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 px-1 py-4 text-sm">
+                    Reviews
+                </a>
+                <a href="#library" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 px-1 py-4 text-sm">
+                    Library
+                </a>
+                <a href="#clubs" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 px-1 py-4 text-sm">
+                    Book Clubs
+                </a>
+                <a href="#about" class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 px-1 py-4 text-sm">
+                    About
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2">
+                <!-- Activity Timeline -->
+                <div id="activity" class="space-y-6 mb-12">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h2>
+                    
+                    <!-- Activity Item -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900">
+                                <span class="text-lg">⭐</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-900 dark:text-white">
+                                <span class="font-semibold">Reviewed</span> "The Midnight Library" by Matt Haig
+                            </p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">2 days ago</p>
+                            <div class="mt-3 bg-gray-50 dark:bg-gray-700 rounded p-3">
+                                <div class="flex items-center space-x-1 mb-2">
+                                    <span class="text-yellow-400">★★★★★</span>
+                                    <span class="text-sm font-medium text-gray-900 dark:text-white">5.0</span>
+                                </div>
+                                <p class="text-sm text-gray-700 dark:text-gray-300">This book absolutely changed my perspective on life. A beautiful meditation on choices and alternate realities...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-10 w-10 rounded-full bg-green-100 dark:bg-green-900">
+                                <span class="text-lg">✓</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-900 dark:text-white">
+                                <span class="font-semibold">Finished reading</span> "Project Hail Mary" by Andy Weir
+                            </p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">5 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div id="reviews" class="space-y-6 mb-12">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Reviews</h2>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <!-- Review Card -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                            <div class="flex space-x-4 mb-4">
+                                <img src="https://via.placeholder.com/60x80" alt="Book cover" class="w-12 h-16 object-cover rounded">
+                                <div class="flex-1">
+                                    <p class="font-semibold text-gray-900 dark:text-white">The Great Gatsby</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">F. Scott Fitzgerald</p>
+                                    <div class="flex items-center space-x-1 mt-2">
+                                        <span class="text-yellow-400">★★★★★</span>
+                                        <span class="text-sm font-medium text-gray-900 dark:text-white">5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-700 dark:text-gray-300">A timeless masterpiece that captures the essence of the American Dream. Fitzgerald's prose is absolutely beautiful...</p>
+                            
+                            <div class="flex items-center space-x-4 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
+                                <button class="flex items-center space-x-1 hover:text-red-500">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                                    </svg>
+                                    <span>42</span>
+                                </button>
+                                <button class="flex items-center space-x-1 hover:text-blue-500">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                    </svg>
+                                    <span>8</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="space-y-6">
+                <!-- Badges -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-4">Badges</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">📚</div>
+                            <p class="text-xs text-gray-700 dark:text-gray-300 font-medium">Bookworm</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">✍️</div>
+                            <p class="text-xs text-gray-700 dark:text-gray-300 font-medium">Prolific Reviewer</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl mb-2">⭐</div>
+                            <p class="text-xs text-gray-700 dark:text-gray-300 font-medium">Influencer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Genres -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-4">Top Genres</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 dark:text-gray-300">Fiction</span>
+                            <div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 dark:text-gray-300">Mystery</span>
+                            <div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 62%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700 dark:text-gray-300">Sci-Fi</span>
+                            <div class="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Followers -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-4">Recent Followers</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://via.placeholder.com/32" alt="Follower" class="w-8 h-8 rounded-full">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Sarah Johnson</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">@sarahj</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

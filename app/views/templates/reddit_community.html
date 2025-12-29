@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Community — Reddit-like Feed{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reddit.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <!-- Sidebar -->
+        <aside class="md:col-span-1">
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4">
+                <h3 class="font-semibold mb-3">Communities</h3>
+                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                    <li><a href="#" class="block hover:text-primary">r/books</a></li>
+                    <li><a href="#" class="block hover:text-primary">r/fiction</a></li>
+                    <li><a href="#" class="block hover:text-primary">r/nonfiction</a></li>
+                    <li><a href="#" class="block hover:text-primary">r/scifi</a></li>
+                    <li><a href="#" class="block hover:text-primary">r/selfpublish</a></li>
+                </ul>
+                <div class="mt-4">
+                    <button class="w-full bg-primary text-white py-2 rounded-lg">Create Community</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Feed -->
+        <section class="md:col-span-2">
+            <div class="space-y-4">
+                {% for post in posts %}
+                <article class="post-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 flex" data-animate>
+                    <div class="vote-col flex flex-col items-center mr-4">
+                        <button class="upvote text-slate-400 hover:text-primary">▲</button>
+                        <div class="score font-semibold text-sm">{{ post.score }}</div>
+                        <button class="downvote text-slate-400 hover:text-red-500">▼</button>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-lg font-semibold text-slate-900 dark:text-white">{{ post.title }}</h4>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Posted by <strong>{{ post.author }}</strong> • {{ post.time }}</div>
+                            </div>
+                            <div class="text-sm text-slate-500">{{ post.comments }} comments</div>
+                        </div>
+                        <p class="mt-3 text-slate-700 dark:text-slate-300 text-sm">{{ post.excerpt }}</p>
+                        <div class="mt-3 flex items-center space-x-3">
+                            <a href="#" class="text-sm text-slate-600 dark:text-slate-300 hover:text-primary">Share</a>
+                            <a href="#" class="text-sm text-slate-600 dark:text-slate-300 hover:text-primary">Save</a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Right column / Trending -->
+        <aside class="md:col-span-1">
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4">
+                <h3 class="font-semibold mb-3">Trending</h3>
+                <ol class="list-decimal pl-5 text-sm text-slate-700 dark:text-slate-300 space-y-2">
+                    <li>Top authors to follow</li>
+                    <li>New releases this week</li>
+                    <li>Writing prompts</li>
+                </ol>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/reddit.js') }}"></script>
+{% endblock %}

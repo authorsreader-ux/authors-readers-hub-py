@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+
+{% block title %}Plans & Pricing - Choose Your Perfect Plan{% endblock %}
+
+{% block content %}
+<div class="bg-white dark:bg-slate-900 min-h-screen py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="text-center mb-12 sm:mb-16">
+            <h1 class="text-4xl sm:text-5xl font-heading font-bold mb-4">Simple, Transparent Pricing</h1>
+            <p class="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Choose the plan that fits your reading needs. Always flexible, cancel anytime.</p>
+        </div>
+        
+        <!-- Billing toggle -->
+        <div class="flex justify-center mb-12 sm:mb-16" x-data="{ annual: false }">
+            <div class="inline-flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                <button @click="annual = false" :class="{ 'bg-white dark:bg-slate-700 shadow-sm': !annual }" class="px-6 py-2 rounded-md font-semibold transition-all">
+                    Monthly
+                </button>
+                <button @click="annual = true" :class="{ 'bg-white dark:bg-slate-700 shadow-sm': annual }" class="px-6 py-2 rounded-md font-semibold transition-all">
+                    Annual <span class="text-xs bg-success text-white px-2 py-1 rounded-full ml-2">Save 20%</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Pricing cards -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16 sm:mb-20" data-animate>
+            <!-- Free Plan -->
+            <div class="relative p-8 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-lg transition-all">
+                <h2 class="text-2xl font-heading font-bold mb-2">Free</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6">Perfect for trying us out</p>
+                
+                <!-- Price -->
+                <div class="mb-6">
+                    <span class="text-5xl font-bold">$0</span>
+                    <span class="text-slate-600 dark:text-slate-400">/month</span>
+                </div>
+                
+                <!-- CTA Button -->
+                <button class="w-full py-3 border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary hover:text-white transition-colors mb-8">
+                    Get Started
+                </button>
+                
+                <!-- Features -->
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">5 books/month</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Basic reading tools</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Limited library</span>
+                    </li>
+                    <li class="flex items-start gap-3 opacity-50">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Offline reading</span>
+                    </li>
+                    <li class="flex items-start gap-3 opacity-50">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Ad-free</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Premium Plan (Most Popular) -->
+            <div class="relative p-8 rounded-2xl bg-gradient-to-br from-primary to-secondary text-white shadow-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                <!-- Badge -->
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-success px-4 py-1 rounded-full text-sm font-bold whitespace-nowrap">
+                    Most Popular
+                </div>
+                
+                <h2 class="text-2xl font-heading font-bold mb-2 mt-2">Premium</h2>
+                <p class="opacity-90 mb-6">Perfect for book lovers</p>
+                
+                <!-- Price -->
+                <div class="mb-6" x-data="{ annual: false }">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-5xl font-bold" x-text="annual ? '$99' : '$9.99'"></span>
+                        <span class="opacity-75" x-text="annual ? '/year' : '/month'"></span>
+                    </div>
+                    <p class="text-sm opacity-75 mt-2" x-show="annual">Save 2 months per year!</p>
+                </div>
+                
+                <!-- CTA Button -->
+                <button class="w-full py-3 bg-white text-primary rounded-lg font-bold hover:bg-slate-100 transition-colors mb-8">
+                    Subscribe Now
+                </button>
+                
+                <!-- Features -->
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Unlimited books</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Advanced reading tools</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Offline reading</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Ad-free experience</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Personalized recommendations</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="relative p-8 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-lg transition-all">
+                <h2 class="text-2xl font-heading font-bold mb-2">Enterprise</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6">For teams & organizations</p>
+                
+                <!-- Price -->
+                <div class="mb-6">
+                    <span class="text-5xl font-bold">Custom</span>
+                    <span class="text-slate-600 dark:text-slate-400">/month</span>
+                </div>
+                
+                <!-- CTA Button -->
+                <button class="w-full py-3 border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary hover:text-white transition-colors mb-8">
+                    Contact Sales
+                </button>
+                
+                <!-- Features -->
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Unlimited users</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Admin dashboard</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Dedicated support</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">Custom integrations</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-success flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-slate-600 dark:text-slate-400">SLA guarantee</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Comparison table -->
+        <section class="mb-20" data-animate>
+            <h2 class="text-3xl font-heading font-bold mb-8">Detailed Feature Comparison</h2>
+            
+            <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Feature</th>
+                            <th class="px-6 py-4 font-semibold text-center">Free</th>
+                            <th class="px-6 py-4 font-semibold text-center">Premium</th>
+                            <th class="px-6 py-4 font-semibold text-center">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                        <tr>
+                            <td class="px-6 py-4 font-semibold">Books per month</td>
+                            <td class="px-6 py-4 text-center">5</td>
+                            <td class="px-6 py-4 text-center">Unlimited</td>
+                            <td class="px-6 py-4 text-center">Unlimited</td>
+                        </tr>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50">
+                            <td class="px-6 py-4 font-semibold">Device sync</td>
+                            <td class="px-6 py-4 text-center">2 devices</td>
+                            <td class="px-6 py-4 text-center">Unlimited</td>
+                            <td class="px-6 py-4 text-center">Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-semibold">Offline reading</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-error mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-success mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-success mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50">
+                            <td class="px-6 py-4 font-semibold">Advanced annotations</td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-error mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-success mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <svg class="w-5 h-5 text-success mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-semibold">Ads</td>
+                            <td class="px-6 py-4 text-center">Yes</td>
+                            <td class="px-6 py-4 text-center">No</td>
+                            <td class="px-6 py-4 text-center">No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section data-animate>
+            <h2 class="text-3xl font-heading font-bold mb-8">Frequently Asked Questions</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="space-y-4">
+                    <details class="group border-l-4 border-primary p-4 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                        <summary class="font-bold flex items-center gap-2 select-none">
+                            Can I cancel anytime?
+                            <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </summary>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3">Yes, cancel your subscription anytime with no penalties. You'll keep access until your billing period ends.</p>
+                    </details>
+                    
+                    <details class="group border-l-4 border-primary p-4 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                        <summary class="font-bold flex items-center gap-2 select-none">
+                            Is there a free trial?
+                            <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </summary>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3">Premium members get a 14-day free trial. Use code WELCOME14 at checkout.</p>
+                    </details>
+                </div>
+                
+                <div class="space-y-4">
+                    <details class="group border-l-4 border-primary p-4 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                        <summary class="font-bold flex items-center gap-2 select-none">
+                            What payment methods do you accept?
+                            <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </summary>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3">We accept all major credit cards, PayPal, and Apple Pay. All payments are secure with industry-standard encryption.</p>
+                    </details>
+                    
+                    <details class="group border-l-4 border-primary p-4 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                        <summary class="font-bold flex items-center gap-2 select-none">
+                            Can I upgrade or downgrade?
+                            <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </summary>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3">Change your plan anytime. Upgrades take effect immediately, and downgrades apply at your next billing period.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bottom CTA -->
+        <div class="mt-20 text-center" data-animate>
+            <h2 class="text-3xl font-heading font-bold mb-4">Ready to start reading?</h2>
+            <p class="text-xl text-slate-600 dark:text-slate-400 mb-8">Join 500K+ readers worldwide</p>
+            <button class="px-8 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-bold hover:shadow-lg transition-shadow">
+                Start Free Trial
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

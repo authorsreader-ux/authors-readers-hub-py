@@ -1,0 +1,4 @@
+/* Simple styling for Q&A page */
+.btn-answer, .btn-volunteer, .btn-share { cursor: pointer; }
+#ask-modal { z-index: 60; }
+#ask-modal .p-6 { max-height: 80vh; overflow:auto; }

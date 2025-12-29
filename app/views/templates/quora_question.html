@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Question — Q&A{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/qa.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div id="question-container" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded p-4">
+        <div id="q-loading">Loading question...</div>
+    </div>
+    <div class="mt-6" id="answers-container"></div>
+    <div class="mt-6">
+        <button id="copy-q-link" class="px-3 py-2 border rounded">Copy Link</button>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    const QUESTION_ID = '{{ question_id if question_id else "" }}';
+</script>
+<script src="{{ url_for('static', filename='js/qa_detail.js') }}"></script>
+{% endblock %}
+
+{% endblock %}

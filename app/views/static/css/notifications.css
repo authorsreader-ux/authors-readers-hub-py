@@ -1,0 +1,33 @@
+/* Basic styles for notification drawer */
+#notification-drawer { max-height: 60vh; overflow: auto; }
+#notification-drawer a { display:block; }
+#notification-count { min-width: 18px; height: 18px; font-size: 11px; }
+
+/* Toast styles */
+#toast-container {
+	position: fixed;
+	bottom: 1rem;
+	right: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	z-index: 9999;
+}
+
+.toast-item {
+	width: 320px;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.toast-item button {
+	background: transparent;
+	border: none;
+	font-size: 18px;
+	line-height: 1;
+	color: inherit;
+}
+
+@media (max-width: 640px) {
+	#toast-container { right: 1rem; left: 1rem; }
+	.toast-item { width: auto; }
+}

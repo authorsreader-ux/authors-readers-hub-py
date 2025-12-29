@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}The Midnight Library - Reading{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-white dark:bg-slate-900 flex flex-col" 
+     x-data="readerInterface()"
+     @mousemove.debounce="showToolbars()"
+     @keydown.escape="exitFullscreen()"
+     @keydown.arrow-right="nextPage()"
+     @keydown.arrow-left="prevPage()"
+     @keydown.space.prevent="togglePlayPause()"
+     @keydown="handleKeyboard($event)">
+    
+    <!-- Top toolbar (auto-hide) -->
+    <div class="fixed top-0 left-0 right-0 z-30 bg-gradient-to-b from-white dark:from-slate-800 to-transparent transition-opacity duration-300"
+         :class="{ 'opacity-0 pointer-events-none': toolbarHidden }">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- Back button -->
+            <a href="/library" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            
+            <!-- Book info -->
+            <div class="flex-1 mx-4">
+                <h1 class="font-heading font-bold line-clamp-1">The Midnight Library</h1>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Matt Haig</p>
+            </div>
+            
+            <!-- Actions -->
+            <div class="flex gap-2">
+                <!-- Theme toggle -->
+                <button @click="toggleTheme()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors" 
+                        :title="currentTheme === 'light' ? 'Dark mode' : currentTheme === 'sepia' ? 'Light mode' : 'Sepia mode'">
+                    <svg x-show="currentTheme === 'light'" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg x-show="currentTheme === 'dark'" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.536l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.828-2.828a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg x-show="currentTheme === 'sepia'" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                    </svg>
+                </button>
+                
+                <!-- Settings popover -->
+                <div class="relative" x-data="{ settingsOpen: false }" @click.away="settingsOpen = false">
+                    <button @click="settingsOpen = !settingsOpen" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Settings popover -->
+                    <div x-show="settingsOpen" x-transition class="absolute top-full mt-2 right-0 w-80 bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 z-50">
+                        <!-- Font size -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-3">Font Size</label>
+                            <div class="flex gap-2 items-center">
+                                <svg class="w-4 h-4 text-slate-600 dark:text-slate-400">
+                                    <text x="2" y="12" font-size="8">A</text>
+                                </svg>
+                                <input type="range" min="12" max="24" :value="fontSize" @change="fontSize = $event.target.value" class="flex-1">
+                                <span class="text-sm font-semibold w-8 text-right">{{ fontSize }}pt</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Line height -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-3">Line Height</label>
+                            <div class="flex gap-2">
+                                <button @click="lineHeight = 1.5" :class="{ 'bg-primary text-white': lineHeight === 1.5, 'hover:bg-slate-100 dark:hover:bg-slate-700': lineHeight !== 1.5 }" class="flex-1 px-3 py-2 rounded-lg font-semibold text-sm transition-colors">1.5x</button>
+                                <button @click="lineHeight = 1.8" :class="{ 'bg-primary text-white': lineHeight === 1.8, 'hover:bg-slate-100 dark:hover:bg-slate-700': lineHeight !== 1.8 }" class="flex-1 px-3 py-2 rounded-lg font-semibold text-sm transition-colors">1.8x</button>
+                                <button @click="lineHeight = 2.0" :class="{ 'bg-primary text-white': lineHeight === 2.0, 'hover:bg-slate-100 dark:hover:bg-slate-700': lineHeight !== 2.0 }" class="flex-1 px-3 py-2 rounded-lg font-semibold text-sm transition-colors">2.0x</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Font -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-3">Font</label>
+                            <select class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600">
+                                <option>Serif</option>
+                                <option>Sans-serif</option>
+                                <option>Monospace</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Theme selector -->
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Reading Theme</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button @click="currentTheme = 'light'" class="px-3 py-2 rounded-lg bg-white border-2 border-slate-200 text-slate-900 font-semibold text-sm transition-colors" :class="{ 'border-primary': currentTheme === 'light' }">Light</button>
+                                <button @click="currentTheme = 'sepia'" class="px-3 py-2 rounded-lg bg-yellow-100 border-2 border-slate-200 text-slate-900 font-semibold text-sm transition-colors" :class="{ 'border-primary': currentTheme === 'sepia' }">Sepia</button>
+                                <button @click="currentTheme = 'dark'" class="px-3 py-2 rounded-lg bg-slate-900 border-2 border-slate-200 text-white font-semibold text-sm transition-colors" :class="{ 'border-primary': currentTheme === 'dark' }">Dark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main reading area -->
+    <div class="flex-1 flex overflow-hidden" :style="{ paddingTop: '4rem' }">
+        <!-- Left sidebar (TOC) -->
+        <aside class="hidden lg:w-64 lg:flex flex-col bg-slate-50 dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 overflow-y-auto transition-opacity duration-300"
+               :class="{ 'opacity-0 pointer-events-none': toolbarHidden }">
+            <div class="p-4">
+                <h3 class="font-bold mb-4">Table of Contents</h3>
+                <nav class="space-y-2 text-sm">
+                    <a href="#" class="block px-3 py-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Chapter 1: Midnight</a>
+                    <a href="#" class="block px-3 py-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Chapter 2: The Library</a>
+                    <a href="#" class="block px-3 py-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Chapter 3: Choices</a>
+                    <a href="#" class="block px-3 py-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Chapter 4: Nora</a>
+                </nav>
+            </div>
+            
+            <!-- Bookmarks section -->
+            <div class="border-t border-slate-200 dark:border-slate-700 p-4">
+                <h3 class="font-bold mb-4">Bookmarks</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="px-3 py-2 rounded bg-yellow-100 dark:bg-yellow-900/30 hover:bg-yellow-200 dark:hover:bg-yellow-900/50 cursor-pointer transition-colors">
+                        <div class="font-semibold text-slate-900 dark:text-white">Page 127</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">A beginning is the time for taking the most delicate care...</div>
+                    </div>
+                    <div class="px-3 py-2 rounded bg-yellow-100 dark:bg-yellow-900/30 hover:bg-yellow-200 dark:hover:bg-yellow-900/50 cursor-pointer transition-colors">
+                        <div class="font-semibold text-slate-900 dark:text-white">Page 241</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">There are infinite worlds, infinite possibilities...</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Reading content -->
+        <main class="flex-1 overflow-y-auto flex items-center justify-center p-4 sm:p-8"
+              :style="{ 
+                  backgroundColor: currentTheme === 'light' ? '#ffffff' : currentTheme === 'sepia' ? '#f4ecd8' : '#1e293b',
+                  color: currentTheme === 'light' ? '#1e293b' : '#e2e8f0'
+              }">
+            <div class="max-w-4xl w-full prose prose-sm sm:prose dark:prose-invert mx-auto"
+                 :style="{ fontSize: fontSize + 'px', lineHeight: lineHeight }">
+                <h2>Chapter 1: The Midnight Library</h2>
+                
+                <p>A library at the end of the world. A place where she could be infinite versions of herself, and understand the infinite nature of her life.</p>
+                
+                <p>Nora Seed found herself between the clock hands. The second hand touched twelve. The minute hand touched twelve. But the hour hand was moving in all directions simultaneously. She was falling and rising at once, moving backwards and forwards in time. She was dissolving. Becoming nothing and everything at the same time.</p>
+                
+                <p>She tried to scream but she had no mouth. She tried to think but she had no brain. She had only consciousness—pure, terrified, unanchored consciousness—flowing through a void.</p>
+                
+                <blockquote>
+                    <p>"There is something liberating about hitting rock bottom. A person can't fall any further. They can only go up. And sometimes they can help others on the way up."</p>
+                </blockquote>
+                
+                <p>The void began to lighten. The darkness took on shape and form. Nora could see the outline of something vast and infinite before her. And then, with a sudden and unexpected gentleness, she understood. She was alive.</p>
+                
+                <h3>The Library</h3>
+                
+                <p>The Library had infinite shelves. Infinite books. Infinite lives. It was a place unlike anywhere else Nora had ever been. The shelves stretched up beyond sight. The aisles stretched out infinitely in every direction. And yet, somehow, it felt familiar. It felt like home.</p>
+                
+                <p>She could see a figure in the distance. A woman with kind eyes and an ageless face. The woman looked at her with a knowing smile.</p>
+                
+                <p>"Welcome to the Midnight Library," the woman said, her voice like wind chimes. "Every book here is a life you could have lived. Every book tells a story of who you could have been. All your infinite potential. All your possible worlds."</p>
+                
+                <p>Nora took a step forward. Then another. Her feet made no sound on the infinite floor. She reached out and touched a spine at random. The book glowed with a gentle blue light.</p>
+            </div>
+        </main>
+        
+        <!-- Right sidebar (notes/highlights) -->
+        <aside class="hidden xl:w-64 xl:flex flex-col bg-slate-50 dark:bg-slate-800 border-l border-slate-200 dark:border-slate-700 overflow-y-auto transition-opacity duration-300"
+               :class="{ 'opacity-0 pointer-events-none': toolbarHidden }">
+            <div class="p-4">
+                <h3 class="font-bold mb-4">Highlights</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="p-3 rounded bg-blue-100 dark:bg-blue-900/30 border-l-4 border-primary">
+                        <div class="font-semibold text-slate-900 dark:text-white mb-1">"A beginning is the time..."</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Page 127</div>
+                    </div>
+                    <div class="p-3 rounded bg-yellow-100 dark:bg-yellow-900/30 border-l-4 border-yellow-500">
+                        <div class="font-semibold text-slate-900 dark:text-white mb-1">"There are infinite worlds..."</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400">Page 156</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Bottom toolbar (auto-hide) -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-t from-white dark:from-slate-800 to-transparent transition-opacity duration-300"
+         :class="{ 'opacity-0 pointer-events-none': toolbarHidden }">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <!-- Progress bar -->
+            <div class="mb-4">
+                <div class="h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-primary to-secondary" style="width: 38%"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400 mt-2">
+                    <span>Page 156 of 412</span>
+                    <span>38% Complete</span>
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="flex gap-4 items-center justify-between">
+                <button @click="prevPage()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                
+                <div class="flex-1">
+                    <input type="range" min="0" max="100" value="38" class="w-full cursor-pointer">
+                </div>
+                
+                <button @click="nextPage()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                
+                <!-- Bookmark button -->
+                <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" :class="{ 'fill-current text-yellow-500': isBookmarked }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h6a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                    </svg>
+                </button>
+                
+                <!-- Fullscreen button -->
+                <button @click="toggleFullscreen()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4m-4 0l5 5m11-5v4m0-4h-4m4 0l-5 5M4 20v-4m0 4h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function readerInterface() {
+    return {
+        toolbarHidden: false,
+        toolbarTimeout: null,
+        fontSize: 16,
+        lineHeight: 1.8,
+        currentTheme: 'light',
+        isBookmarked: false,
+        
+        showToolbars() {
+            this.toolbarHidden = false;
+            clearTimeout(this.toolbarTimeout);
+            this.toolbarTimeout = setTimeout(() => {
+                this.toolbarHidden = true;
+            }, 3000);
+        },
+        
+        toggleTheme() {
+            const themes = ['light', 'sepia', 'dark'];
+            const currentIndex = themes.indexOf(this.currentTheme);
+            this.currentTheme = themes[(currentIndex + 1) % themes.length];
+            localStorage.setItem('readerTheme', this.currentTheme);
+        },
+        
+        nextPage() {
+            console.log('Next page');
+        },
+        
+        prevPage() {
+            console.log('Previous page');
+        },
+        
+        toggleFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                document.documentElement.requestFullscreen();
+            }
+        },
+        
+        exitFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        },
+        
+        togglePlayPause() {
+            console.log('Toggle play/pause');
+        },
+        
+        handleKeyboard(e) {
+            if (e.key === 'f' || e.key === 'F') {
+                this.toggleFullscreen();
+            }
+            if (e.key === 't' || e.key === 'T') {
+                this.toggleTheme();
+            }
+            if (e.key === 'b' || e.key === 'B') {
+                this.isBookmarked = !this.isBookmarked;
+            }
+        },
+        
+        init() {
+            this.currentTheme = localStorage.getItem('readerTheme') || 'light';
+            this.showToolbars();
+        }
+    };
+}
+</script>
+{% endblock %}

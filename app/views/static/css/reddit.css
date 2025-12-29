@@ -1,0 +1,24 @@
+/* Basic styling for the Reddit-like feed */
+.post-card .vote-col {
+    width: 48px;
+}
+
+.post-card .upvote, .post-card .downvote {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.post-card .score {
+    margin: 6px 0;
+}
+
+/* Hover card highlight */
+.post-card:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .vote-col { display: none; }
+}

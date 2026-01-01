@@ -1,0 +1,478 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Reviews — Authors Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Sidebar Navigation */
+.sidebar-nav {
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 0;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.nav-item {
+    display: block;
+    padding: 12px 20px;
+    color: #6b7280;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.nav-item.active {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-left-color: #3b82f6;
+}
+
+.nav-header {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-header:first-child {
+    padding-top: 0;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.review-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.review-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.book-cover {
+    width: 60px;
+    height: 90px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.review-info {
+    flex: 1;
+}
+
+.book-title {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+}
+
+.book-author {
+    color: #6b7280;
+    font-size: 13px;
+    margin: 2px 0 6px 0;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.rating-value {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.review-author {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.review-text {
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.review-actions {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.action-btn:hover {
+    color: #3b82f6;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.page-header p {
+    color: #6b7280;
+    margin: 8px 0 0 0;
+}
+
+.write-review-btn {
+    background: #3b82f6;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.write-review-btn:hover {
+    background: #2563eb;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-btn {
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    color: #6b7280;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: #3b82f6;
+}
+
+.tab-btn.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+}
+
+.sidebar-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.sidebar-card h3 {
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+
+.genre-filter {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #3b82f6;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.genre-filter:hover {
+    background: #eff6ff;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-50">
+    <!-- Sidebar Navigation -->
+    <div class="w-48 sidebar-nav">
+        <div class="nav-header">Reddit Ecosystem</div>
+        <a href="/communities" class="nav-item">
+            <span>🏘️</span> Communities
+        </a>
+        <a href="/qa-feed" class="nav-item">
+            <span>❓</span> Q&A
+        </a>
+        <a href="/reviews-feed" class="nav-item active">
+            <span>⭐</span> Book Reviews
+        </a>
+        <a href="/authors" class="nav-item">
+            <span>✍️</span> Authors Profile
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 px-4 py-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Feed -->
+                <div class="lg:col-span-2">
+                    <div class="page-header flex justify-between items-start">
+                        <div>
+                            <h1>Book Reviews</h1>
+                            <p>Discover what readers think about their favorite books</p>
+                        </div>
+                        <button class="write-review-btn">Write Review</button>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active">Most Helpful</button>
+                        <button class="tab-btn">Recent</button>
+                        <button class="tab-btn">Highest Rated</button>
+                        <button class="tab-btn">Most Discussed</button>
+                    </div>
+
+                    <!-- Reviews Feed -->
+                    <div id="reviews-feed">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="book-cover">📚</div>
+                                <div class="review-info">
+                                    <h3 class="book-title">The Midnight Library</h3>
+                                    <div class="book-author">by Matt Haig</div>
+                                    <div class="rating">
+                                        <div class="stars">★★★★★</div>
+                                        <span class="rating-value">5.0</span>
+                                    </div>
+                                    <div class="review-author">Reviewed by u/book_lover_sarah</div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                "An absolutely transformative read. This book explores the concept of parallel lives and missed opportunities with such beautiful prose. Matt Haig has written something truly special that will make you think about your own life choices. Highly recommended for anyone seeking meaning and hope."
+                            </div>
+                            <div class="review-actions">
+                                <button class="action-btn">👍 247 Helpful</button>
+                                <button class="action-btn">💬 34 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="book-cover">📖</div>
+                                <div class="review-info">
+                                    <h3 class="book-title">Educated</h3>
+                                    <div class="book-author">by Tara Westover</div>
+                                    <div class="rating">
+                                        <div class="stars">★★★★★</div>
+                                        <span class="rating-value">5.0</span>
+                                    </div>
+                                    <div class="review-author">Reviewed by u/reader_jane</div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                "This memoir is absolutely gripping from start to finish. Tara's story of breaking free from her isolated upbringing and pursuing education is inspiring and deeply moving. A must-read that challenges your perspective on freedom, family, and education."
+                            </div>
+                            <div class="review-actions">
+                                <button class="action-btn">👍 189 Helpful</button>
+                                <button class="action-btn">💬 28 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="book-cover">📕</div>
+                                <div class="review-info">
+                                    <h3 class="book-title">The Silent Patient</h3>
+                                    <div class="book-author">by Alex Michaelides</div>
+                                    <div class="rating">
+                                        <div class="stars">★★★★</div>
+                                        <span class="rating-value">4.3</span>
+                                    </div>
+                                    <div class="review-author">Reviewed by u/mystery_fan</div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                "A compelling psychological thriller with a twist that will leave you stunned. The unreliable narrator keeps you guessing until the very end. While some may find it predictable, the journey there is absolutely worth it. Great page-turner for thriller enthusiasts."
+                            </div>
+                            <div class="review-actions">
+                                <button class="action-btn">👍 156 Helpful</button>
+                                <button class="action-btn">💬 42 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="book-cover">📗</div>
+                                <div class="review-info">
+                                    <h3 class="book-title">The Great Gatsby</h3>
+                                    <div class="book-author">by F. Scott Fitzgerald</div>
+                                    <div class="rating">
+                                        <div class="stars">★★★★★</div>
+                                        <span class="rating-value">4.8</span>
+                                    </div>
+                                    <div class="review-author">Reviewed by u/classic_reader</div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                "A timeless masterpiece. Fitzgerald's prose is absolutely beautiful, and the exploration of wealth, love, and the American Dream is as relevant today as it was nearly a century ago. Essential reading for anyone who loves literature."
+                            </div>
+                            <div class="review-actions">
+                                <button class="action-btn">👍 312 Helpful</button>
+                                <button class="action-btn">💬 87 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Review 5 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="book-cover">📙</div>
+                                <div class="review-info">
+                                    <h3 class="book-title">Where the Crawdads Sing</h3>
+                                    <div class="book-author">by Delia Owens</div>
+                                    <div class="rating">
+                                        <div class="stars">★★★★</div>
+                                        <span class="rating-value">4.5</span>
+                                    </div>
+                                    <div class="review-author">Reviewed by u/nature_lover</div>
+                                </div>
+                            </div>
+                            <div class="review-text">
+                                "A beautifully written tale of nature, isolation, and survival. The atmospheric writing transports you to the North Carolina marshes. While the love story felt a bit forced at times, the overall narrative is captivating and memorable."
+                            </div>
+                            <div class="review-actions">
+                                <button class="action-btn">👍 203 Helpful</button>
+                                <button class="action-btn">💬 56 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-8">
+                        <button class="px-6 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50">
+                            Load More Reviews
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <!-- Genre Filter -->
+                    <div class="sidebar-card">
+                        <h3>Filter by Genre</h3>
+                        <div>
+                            <div class="genre-filter">Fiction</div>
+                            <div class="genre-filter">Mystery</div>
+                            <div class="genre-filter">Romance</div>
+                            <div class="genre-filter">Science Fiction</div>
+                            <div class="genre-filter">Fantasy</div>
+                            <div class="genre-filter">Non-Fiction</div>
+                            <div class="genre-filter">Memoir</div>
+                            <div class="genre-filter">Self-Help</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Reviewed Books -->
+                    <div class="sidebar-card">
+                        <h3>Top Reviewed Books</h3>
+                        <div style="space-y-3">
+                            <div style="padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">The Midnight Library</div>
+                                <div style="font-size: 12px; color: #9ca3af;">⭐ 4.9 (1,234 reviews)</div>
+                            </div>
+                            <div style="padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">Educated</div>
+                                <div style="font-size: 12px; color: #9ca3af;">⭐ 4.8 (2,156 reviews)</div>
+                            </div>
+                            <div style="padding: 8px 0;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">The Silent Patient</div>
+                                <div style="font-size: 12px; color: #9ca3af;">⭐ 4.3 (3,421 reviews)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Reviews -->
+                    <div class="sidebar-card">
+                        <h3>About Reviews</h3>
+                        <p style="font-size: 14px; color: #6b7280; margin: 0;">
+                            Share your thoughts on books you've read. Help other readers discover great books and contribute to our community of book lovers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Navigation active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+{% endblock %}

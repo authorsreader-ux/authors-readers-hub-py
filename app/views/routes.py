@@ -193,3 +193,24 @@ def qa_index():
 def qa_question(question_id):
     """Render single question page (client loads details via API)."""
     return render_template('quora_question.html', question_id=question_id)
+
+
+@views_bp.route('/communities')
+def communities():
+    """Render the Reddit-like communities page."""
+    return render_template('reddit_communities.html')
+
+@views_bp.route('/qa-feed')
+def qa_feed():
+    """Render Q&A feed page."""
+    return render_template('reddit_qa_feed.html')
+
+@views_bp.route('/reviews-feed')
+def reviews_feed():
+    """Render reviews feed page."""
+    return render_template('reddit_reviews_feed.html')
+
+@views_bp.route('/authors')
+def authors():
+    """Render authors directory page."""
+    return render_template('reddit_authors.html')

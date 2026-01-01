@@ -67,12 +67,14 @@ def create_app(config_env: str | None = None) -> Flask:
     from app.controllers.book_controller import book_bp
     from app.controllers.reading_controller import reading_bp
     from app.controllers.community_controller import community_bp
+    from app.controllers.reddit_controller import reddit_bp
     from app.views.routes import views_bp
     
     app.register_blueprint(auth_bp)
     app.register_blueprint(book_bp)
     app.register_blueprint(reading_bp)
     app.register_blueprint(community_bp)
+    app.register_blueprint(reddit_bp)
     app.register_blueprint(views_bp)
     
     # Health check endpoint

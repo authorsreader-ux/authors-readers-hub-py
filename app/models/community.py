@@ -804,3 +804,232 @@ class Report(BaseDocument):
             'created_at'
         ]
     }
+
+
+# ========================
+# REDDIT-LIKE ECOSYSTEM MODELS
+# ========================
+
+class Subreddit(BaseDocument):
+    """Subreddit (community) for organized discussions.
+    
+    Attributes:
+        name: Subreddit name (unique, e.g., 'r/BookRecommendations')
+        display_name: Display name
+        description: Community description
+        icon_url: Community icon/logo
+        banner_url: Community banner
+        owner_id: User who created the subreddit
+        moderators: List of moderator IDs
+        member_count: Total members
+        post_count: Total posts
+        rules: Community rules
+        is_private: Whether subreddit is private
+        category: Category (e.g., 'books', 'writing', 'publishing')
+    """
+    
+    name = StringField(required=True, unique=True, max_length=100)
+    display_name = StringField(required=True, max_length=100)
+    description = StringField(max_length=1000)
+    icon_url = StringField(max_length=500)
+    banner_url = StringField(max_length=500)
+    owner_id = ReferenceField('User', required=True)
+    moderators = ListField(ReferenceField('User'), default=list)
+    member_count = IntField(default=1)
+    post_count = IntField(default=0)
+    rules = ListField(StringField(max_length=500), default=list)
+    is_private = BooleanField(default=False)
+    category = StringField(
+        choices=['books', 'writing', 'publishing', 'authors', 'general'],
+        default='books'
+    )
+    
+    meta = {
+        'collection': 'subreddits',
+        'indexes': ['name', 'owner_id', 'category', 'member_count', 'created_at']
+    }
+
+
+class SubredditMember(BaseDocument):
+    """Membership in a subreddit.
+    
+    Attributes:
+        user_id: User ID
+        subreddit_id: Subreddit ID
+        role: Member role ('member', 'moderator', 'owner')
+    """
+    
+    user_id = ReferenceField('User', required=True)
+    subreddit_id = ReferenceField('Subreddit', required=True)
+    role = StringField(
+        choices=['member', 'moderator', 'owner'],
+        default='member'
+    )
+    
+    meta = {
+        'collection': 'subreddit_members',
+        'indexes': [
+            ('user_id', 'subreddit_id'),
+            'subreddit_id',
+            'role'
+        ],
+        'unique_together': [('user_id', 'subreddit_id')]
+    }
+
+
+class RedditPost(BaseDocument):
+    """Reddit-style post with upvotes/downvotes.
+    
+    Attributes:
+        user_id: Post author
+        subreddit_id: Posted in this subreddit
+        title: Post title
+        content: Post content (optional for link posts)
+        post_type: 'text', 'link', 'image', 'video'
+        url: Link URL (for link posts)
+        image_url: Image URL
+        upvotes: Upvote count
+        downvotes: Downvote count
+        comments_count: Total comments
+        is_pinned: Whether post is pinned
+        is_locked: Whether post is locked from comments
+    """
+    
+    user_id = ReferenceField('User', required=True)
+    subreddit_id = ReferenceField('Subreddit', required=True)
+    title = StringField(required=True, max_length=300)
+    content = StringField(max_length=50000)
+    post_type = StringField(
+        choices=['text', 'link', 'image', 'video'],
+        default='text'
+    )
+    url = StringField(max_length=500)
+    image_url = StringField(max_length=500)
+    tags = ListField(StringField(max_length=50), default=list)
+    upvotes = IntField(default=0)
+    downvotes = IntField(default=0)
+    comments_count = IntField(default=0)
+    is_pinned = BooleanField(default=False)
+    is_locked = BooleanField(default=False)
+    
+    meta = {
+        'collection': 'reddit_posts',
+        'indexes': [
+            'user_id',
+            'subreddit_id',
+            'upvotes',
+            'created_at',
+            'is_pinned'
+        ]
+    }
+
+
+class RedditComment(BaseDocument):
+    """Comment on a Reddit post.
+    
+    Attributes:
+        user_id: Comment author
+        post_id: Parent post
+        parent_comment_id: Parent comment (for nested replies)
+        content: Comment text
+        upvotes: Upvote count
+        downvotes: Downvote count
+    """
+    
+    user_id = ReferenceField('User', required=True)
+    post_id = ReferenceField('RedditPost', required=True)
+    parent_comment_id = ReferenceField('RedditComment')
+    content = StringField(required=True, min_length=1, max_length=10000)
+    upvotes = IntField(default=0)
+    downvotes = IntField(default=0)
+    
+    meta = {
+        'collection': 'reddit_comments',
+        'indexes': [
+            'user_id',
+            'post_id',
+            'parent_comment_id',
+            'upvotes',
+            'created_at'
+        ]
+    }
+
+
+class RedditVote(BaseDocument):
+    """Vote (upvote/downvote) on posts or comments.
+    
+    Attributes:
+        user_id: User voting
+        target_type: 'post' or 'comment'
+        target_id: ID of post or comment
+        vote_type: 'upvote' or 'downvote'
+    """
+    
+    user_id = ReferenceField('User', required=True)
+    target_type = StringField(
+        choices=['post', 'comment'],
+        required=True
+    )
+    target_id = ObjectIdField(required=True)
+    vote_type = StringField(
+        choices=['upvote', 'downvote'],
+        required=True
+    )
+    
+    meta = {
+        'collection': 'reddit_votes',
+        'indexes': [
+            ('user_id', 'target_type', 'target_id'),
+            'target_type',
+            'target_id'
+        ],
+        'unique_together': [('user_id', 'target_type', 'target_id')]
+    }
+
+
+class Advertisement(BaseDocument):
+    """Advertisement posted in communities.
+    
+    Attributes:
+        user_id: Advertiser/author
+        title: Ad title
+        content: Ad description
+        image_url: Ad banner/image
+        target_url: Click destination URL
+        target_subreddits: List of subreddit IDs to show in
+        start_date: Campaign start date
+        end_date: Campaign end date
+        budget: Ad budget (for premium)
+        impressions: View count
+        clicks: Click count
+        is_active: Whether ad is running
+        category: Ad category ('book', 'service', 'event')
+    """
+    
+    user_id = ReferenceField('User', required=True)
+    title = StringField(required=True, max_length=200)
+    content = StringField(max_length=1000)
+    image_url = StringField(max_length=500)
+    target_url = StringField(max_length=500)
+    target_subreddits = ListField(ReferenceField('Subreddit'), default=list)
+    start_date = DateField(required=True)
+    end_date = DateField(required=True)
+    budget = FloatField(default=0.0)
+    impressions = IntField(default=0)
+    clicks = IntField(default=0)
+    is_active = BooleanField(default=True)
+    category = StringField(
+        choices=['book', 'service', 'event', 'other'],
+        default='book'
+    )
+    
+    meta = {
+        'collection': 'advertisements',
+        'indexes': [
+            'user_id',
+            'is_active',
+            'start_date',
+            'end_date',
+            'created_at'
+        ]
+    }

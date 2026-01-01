@@ -1,0 +1,476 @@
+{% extends 'base.html' %}
+
+{% block title %}Communities — Authors Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Sidebar Navigation */
+.sidebar-nav {
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 0;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.nav-item {
+    display: block;
+    padding: 12px 20px;
+    color: #6b7280;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.nav-item.active {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-left-color: #3b82f6;
+}
+
+.nav-header {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-nav .nav-header:first-child {
+    padding-top: 0;
+}
+
+/* Content Styles */
+.subreddit-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.subreddit-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+}
+
+.subreddit-name {
+    color: #3b82f6;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.subreddit-desc {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.subreddit-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-join {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    width: 100%;
+    transition: background 0.2s ease;
+}
+
+.btn-join:hover {
+    background: #2563eb;
+}
+
+.post-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.post-title {
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.post-title:hover {
+    color: #3b82f6;
+}
+
+.post-meta {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+}
+
+.post-content {
+    color: #4b5563;
+    font-size: 14px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.post-actions {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.action-btn:hover {
+    color: #3b82f6;
+}
+
+.vote-count {
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ad-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ad-banner h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+.ad-banner p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-create-ad {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.btn-create-ad:hover {
+    background: #f0f0f0;
+}
+
+/* Tab Styles */
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-btn {
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    color: #6b7280;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: #3b82f6;
+}
+
+.tab-btn.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.page-header p {
+    color: #6b7280;
+    margin: 8px 0 0 0;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-50">
+    <!-- Sidebar Navigation -->
+    <div class="w-48 sidebar-nav">
+        <div class="nav-header">Reddit Ecosystem</div>
+        <a href="/communities" class="nav-item active">
+            <span>🏘️</span> Communities
+        </a>
+        <a href="/qa-feed" class="nav-item">
+            <span>❓</span> Q&A
+        </a>
+        <a href="/reviews-feed" class="nav-item">
+            <span>⭐</span> Book Reviews
+        </a>
+        <a href="/authors" class="nav-item">
+            <span>✍️</span> Authors Profile
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 px-4 py-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Feed -->
+                <div class="lg:col-span-2">
+                    <div class="page-header">
+                        <h1>Communities</h1>
+                        <p>Discover and join communities to discuss books, writing, and more</p>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active">Hot</button>
+                        <button class="tab-btn">New</button>
+                        <button class="tab-btn">Top</button>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div id="posts-feed">
+                        <!-- Post 1 -->
+                        <div class="post-card">
+                            <div class="post-meta">
+                                <span class="font-semibold text-blue-600">r/BookRecommendations</span>
+                                <span> • Posted by u/reader_jane • 2 hours ago</span>
+                            </div>
+                            <div class="post-title">What book changed how you think about life?</div>
+                            <div class="post-content">
+                                Just finished re-reading "Educated" by Tara Westover and it completely shifted my perspective on education and personal growth. I'd love to hear about books that had a similar impact on you...
+                            </div>
+                            <div class="post-actions">
+                                <div class="vote-count">
+                                    <button class="action-btn">👍</button>
+                                    <span>1.2k</span>
+                                    <button class="action-btn">👎</button>
+                                </div>
+                                <button class="action-btn">💬 342 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Post 2 -->
+                        <div class="post-card">
+                            <div class="post-meta">
+                                <span class="font-semibold text-blue-600">r/SelfPublishing</span>
+                                <span> • Posted by u/indie_author • 1 day ago</span>
+                            </div>
+                            <div class="post-title">Self-publishing tips for first-time authors</div>
+                            <div class="post-content">
+                                After publishing my first novel, I learned a LOT about formatting, cover design, and marketing. Here are my top 5 tips: 1) Invest in a good cover... 2) Use Beta readers... 3) Don't rush the process...
+                            </div>
+                            <div class="post-actions">
+                                <div class="vote-count">
+                                    <button class="action-btn">👍</button>
+                                    <span>856</span>
+                                    <button class="action-btn">👎</button>
+                                </div>
+                                <button class="action-btn">💬 128 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Post 3 -->
+                        <div class="post-card">
+                            <div class="post-meta">
+                                <span class="font-semibold text-blue-600">r/WritingCraft</span>
+                                <span> • Posted by u/storyteller_max • 3 days ago</span>
+                            </div>
+                            <div class="post-title">How to write compelling character development arcs</div>
+                            <div class="post-content">
+                                The key to character development is showing how external events force your character to confront their beliefs. Let me break down the framework I use for every protagonist...
+                            </div>
+                            <div class="post-actions">
+                                <div class="vote-count">
+                                    <button class="action-btn">👍</button>
+                                    <span>2.1k</span>
+                                    <button class="action-btn">👎</button>
+                                </div>
+                                <button class="action-btn">💬 412 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+
+                        <!-- Post 4 -->
+                        <div class="post-card">
+                            <div class="post-meta">
+                                <span class="font-semibold text-blue-600">r/BookClub</span>
+                                <span> • Posted by u/club_organizer • 5 days ago</span>
+                            </div>
+                            <div class="post-title">Discussion: The Great Gatsby - Themes and Symbolism</div>
+                            <div class="post-content">
+                                This month's book club selection is "The Great Gatsby". Let's discuss the major themes: American Dream, class and social status, the past and nostalgia, and moral decay. What resonated most with you?
+                            </div>
+                            <div class="post-actions">
+                                <div class="vote-count">
+                                    <button class="action-btn">👍</button>
+                                    <span>634</span>
+                                    <button class="action-btn">👎</button>
+                                </div>
+                                <button class="action-btn">💬 189 Comments</button>
+                                <button class="action-btn">↗️ Share</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-8">
+                        <button class="px-6 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50">
+                            Load More Posts
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <!-- Featured Communities -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6">
+                        <h3 class="font-bold text-lg mb-4">Featured Communities</h3>
+                        
+                        <div class="subreddit-card">
+                            <div class="subreddit-name">r/BookRecommendations</div>
+                            <div class="subreddit-desc">Share and discover great books across all genres</div>
+                            <div class="subreddit-stats">
+                                <div class="stat-item">
+                                    <span>👥 48.2K</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>📝 1.2K</span>
+                                </div>
+                            </div>
+                            <button class="btn-join">Join Community</button>
+                        </div>
+
+                        <div class="subreddit-card">
+                            <div class="subreddit-name">r/WritingCraft</div>
+                            <div class="subreddit-desc">Learn and discuss writing techniques</div>
+                            <div class="subreddit-stats">
+                                <div class="stat-item">
+                                    <span>👥 32.5K</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>📝 856</span>
+                                </div>
+                            </div>
+                            <button class="btn-join">Join Community</button>
+                        </div>
+
+                        <div class="subreddit-card">
+                            <div class="subreddit-name">r/SelfPublishing</div>
+                            <div class="subreddit-desc">Guide for indie authors publishing</div>
+                            <div class="subreddit-stats">
+                                <div class="stat-item">
+                                    <span>👥 21.8K</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span>📝 634</span>
+                                </div>
+                            </div>
+                            <button class="btn-join">Join Community</button>
+                        </div>
+                    </div>
+
+                    <!-- Advertisement -->
+                    <div class="ad-banner">
+                        <h3>📚 Promote Your Book</h3>
+                        <p>Advertise to thousands of book lovers</p>
+                        <button class="btn-create-ad">Create Ad</button>
+                    </div>
+
+                    <!-- Community Rules -->
+                    <div class="bg-white rounded-lg border border-gray-200 p-4">
+                        <h3 class="font-bold text-lg mb-4">Community Rules</h3>
+                        <ol class="space-y-2 text-sm text-gray-600">
+                            <li><strong>1.</strong> Be respectful and civil</li>
+                            <li><strong>2.</strong> No spam or self-promotion</li>
+                            <li><strong>3.</strong> Provide sources for claims</li>
+                            <li><strong>4.</strong> Use spoiler tags when discussing</li>
+                            <li><strong>5.</strong> Keep discussions book-related</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Navigation active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+{% endblock %}

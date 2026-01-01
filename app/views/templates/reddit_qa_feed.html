@@ -1,0 +1,474 @@
+{% extends 'base.html' %}
+
+{% block title %}Q&A Feed — Authors Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Sidebar Navigation */
+.sidebar-nav {
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px 0;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.nav-item {
+    display: block;
+    padding: 12px 20px;
+    color: #6b7280;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.nav-item.active {
+    color: #3b82f6;
+    background: #eff6ff;
+    border-left-color: #3b82f6;
+}
+
+.nav-header {
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-header:first-child {
+    padding-top: 0;
+}
+
+.question-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.question-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.question-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.question-votes {
+    background: #f3f4f6;
+    padding: 8px;
+    border-radius: 4px;
+    text-align: center;
+    min-width: 40px;
+}
+
+.votes-count {
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.votes-label {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.question-info {
+    flex: 1;
+}
+
+.question-title {
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.question-title:hover {
+    color: #3b82f6;
+}
+
+.question-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: #eff6ff;
+    color: #3b82f6;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.question-meta {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.answer-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 16px;
+}
+
+.answer-count-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.page-header p {
+    color: #6b7280;
+    margin: 8px 0 0 0;
+}
+
+.ask-question-btn {
+    background: #3b82f6;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ask-question-btn:hover {
+    background: #2563eb;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-btn {
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    color: #6b7280;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: #3b82f6;
+}
+
+.tab-btn.active {
+    color: #3b82f6;
+    border-bottom-color: #3b82f6;
+}
+
+.sidebar-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.sidebar-card h3 {
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+
+.popular-tag {
+    display: inline-block;
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #3b82f6;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.popular-tag:hover {
+    background: #eff6ff;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen bg-gray-50">
+    <!-- Sidebar Navigation -->
+    <div class="w-48 sidebar-nav">
+        <div class="nav-header">Reddit Ecosystem</div>
+        <a href="/communities" class="nav-item">
+            <span>🏘️</span> Communities
+        </a>
+        <a href="/qa-feed" class="nav-item active">
+            <span>❓</span> Q&A
+        </a>
+        <a href="/reviews-feed" class="nav-item">
+            <span>⭐</span> Book Reviews
+        </a>
+        <a href="/authors" class="nav-item">
+            <span>✍️</span> Authors Profile
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 px-4 py-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Feed -->
+                <div class="lg:col-span-2">
+                    <div class="page-header flex justify-between items-start">
+                        <div>
+                            <h1>Questions & Answers</h1>
+                            <p>Ask questions and share knowledge about books and writing</p>
+                        </div>
+                        <button class="ask-question-btn">Ask Question</button>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active">Newest</button>
+                        <button class="tab-btn">Active</button>
+                        <button class="tab-btn">Most Answered</button>
+                        <button class="tab-btn">Unanswered</button>
+                    </div>
+
+                    <!-- Questions Feed -->
+                    <div id="questions-feed">
+                        <!-- Question 1 -->
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-votes">
+                                    <div class="votes-count">42</div>
+                                    <div class="votes-label">votes</div>
+                                </div>
+                                <div class="question-info">
+                                    <div class="question-title">How do I get started with self-publishing?</div>
+                                    <div class="question-tags">
+                                        <span class="tag">self-publishing</span>
+                                        <span class="tag">indie-authors</span>
+                                        <span class="tag">amazon-kdp</span>
+                                    </div>
+                                    <div class="question-meta">
+                                        Asked by u/aspiring_author 6 hours ago
+                                        <span class="answer-count">
+                                            <span>💬</span>
+                                            <span class="answer-count-badge">8 answers</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-votes">
+                                    <div class="votes-count">87</div>
+                                    <div class="votes-label">votes</div>
+                                </div>
+                                <div class="question-info">
+                                    <div class="question-title">Best resources for learning creative writing?</div>
+                                    <div class="question-tags">
+                                        <span class="tag">writing-tips</span>
+                                        <span class="tag">learning</span>
+                                        <span class="tag">resources</span>
+                                    </div>
+                                    <div class="question-meta">
+                                        Asked by u/writer_pro 1 day ago
+                                        <span class="answer-count">
+                                            <span>💬</span>
+                                            <span class="answer-count-badge">15 answers</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-votes">
+                                    <div class="votes-count">34</div>
+                                    <div class="votes-label">votes</div>
+                                </div>
+                                <div class="question-info">
+                                    <div class="question-title">How long should my novel be?</div>
+                                    <div class="question-tags">
+                                        <span class="tag">novel-length</span>
+                                        <span class="tag">writing-standards</span>
+                                        <span class="tag">genres</span>
+                                    </div>
+                                    <div class="question-meta">
+                                        Asked by u/new_writer 2 days ago
+                                        <span class="answer-count">
+                                            <span>💬</span>
+                                            <span class="answer-count-badge">12 answers</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-votes">
+                                    <div class="votes-count">156</div>
+                                    <div class="votes-label">votes</div>
+                                </div>
+                                <div class="question-info">
+                                    <div class="question-title">What makes a good book cover?</div>
+                                    <div class="question-tags">
+                                        <span class="tag">book-design</span>
+                                        <span class="tag">marketing</span>
+                                        <span class="tag">covers</span>
+                                    </div>
+                                    <div class="question-meta">
+                                        Asked by u/design_focused 3 days ago
+                                        <span class="answer-count">
+                                            <span>💬</span>
+                                            <span class="answer-count-badge">23 answers</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="question-card">
+                            <div class="question-header">
+                                <div class="question-votes">
+                                    <div class="votes-count">23</div>
+                                    <div class="votes-label">votes</div>
+                                </div>
+                                <div class="question-info">
+                                    <div class="question-title">How to handle writer's block?</div>
+                                    <div class="question-tags">
+                                        <span class="tag">writers-block</span>
+                                        <span class="tag">productivity</span>
+                                        <span class="tag">writing-tips</span>
+                                    </div>
+                                    <div class="question-meta">
+                                        Asked by u/struggling_author 4 days ago
+                                        <span class="answer-count">
+                                            <span>💬</span>
+                                            <span class="answer-count-badge">18 answers</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-8">
+                        <button class="px-6 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50">
+                            Load More Questions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <!-- Popular Tags -->
+                    <div class="sidebar-card">
+                        <h3>Popular Tags</h3>
+                        <div>
+                            <div class="popular-tag">writing</div>
+                            <div class="popular-tag">publishing</div>
+                            <div class="popular-tag">self-publishing</div>
+                            <div class="popular-tag">book-reviews</div>
+                            <div class="popular-tag">authors</div>
+                            <div class="popular-tag">fiction</div>
+                            <div class="popular-tag">marketing</div>
+                            <div class="popular-tag">editing</div>
+                        </div>
+                    </div>
+
+                    <!-- About Q&A -->
+                    <div class="sidebar-card">
+                        <h3>About Q&A</h3>
+                        <p style="font-size: 14px; color: #6b7280; margin: 0;">
+                            Get answers to your questions about writing, publishing, and books. Our community of authors, publishers, and readers are here to help.
+                        </p>
+                    </div>
+
+                    <!-- Top Contributors -->
+                    <div class="sidebar-card">
+                        <h3>Top Contributors</h3>
+                        <div style="space-y-3">
+                            <div style="padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">u/publishing_expert</div>
+                                <div style="font-size: 12px; color: #9ca3af;">428 answers</div>
+                            </div>
+                            <div style="padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">u/writing_coach</div>
+                                <div style="font-size: 12px; color: #9ca3af;">356 answers</div>
+                            </div>
+                            <div style="padding: 8px 0;">
+                                <div style="font-weight: 600; color: #1f2937; font-size: 14px;">u/book_expert</div>
+                                <div style="font-size: 12px; color: #9ca3af;">312 answers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Navigation active state
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+{% endblock %}

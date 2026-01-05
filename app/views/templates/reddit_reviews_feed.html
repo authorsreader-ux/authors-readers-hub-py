@@ -360,94 +360,56 @@
 
                     <!-- Reviews Feed -->
                     <div id="reviews-feed">
-                        <!-- Review 1 -->
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="book-cover">📚</div>
-                                <div class="review-info">
-                                    <h3 class="book-title">The Midnight Library</h3>
-                                    <div class="book-author">by Matt Haig</div>
-                                    <div class="rating">
-                                        <div class="stars">★★★★★</div>
-                                        <span class="rating-value">5.0</span>
+                        {% if reviews %}
+                            {% for review in reviews %}
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="book-cover">📚</div>
+                                    <div class="review-info">
+                                        <h3 class="book-title">{{ review.book_title or 'Unknown Book' }}</h3>
+                                        <div class="book-author">by {{ review.book_author or 'Unknown Author' }}</div>
+                                        <div class="rating">
+                                            <div class="stars">
+                                                {% for i in range(review.rating|int) %}★{% endfor %}
+                                                {% for i in range(5 - review.rating|int) %}☆{% endfor %}
+                                            </div>
+                                            <span class="rating-value">{{ review.rating }}</span>
+                                        </div>
+                                        <div class="review-author">Reviewed by u/{{ review.username or 'anonymous' }}</div>
                                     </div>
-                                    <div class="review-author">Reviewed by u/book_lover_sarah</div>
+                                </div>
+                                <div class="review-text">
+                                    {{ review.content[:300] + '...' if review.content and review.content|length > 300 else review.content or 'No content' }}
+                                </div>
+                                <div class="review-actions">
+                                    <button class="action-btn">👍 {{ review.likes_count or 0 }} Helpful</button>
+                                    <button class="action-btn">💬 {{ review.comments_count or 0 }} Comments</button>
+                                    <button class="action-btn">↗️ Share</button>
                                 </div>
                             </div>
-                            <div class="review-text">
-                                "An absolutely transformative read. This book explores the concept of parallel lives and missed opportunities with such beautiful prose. Matt Haig has written something truly special that will make you think about your own life choices. Highly recommended for anyone seeking meaning and hope."
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-12 text-gray-500">
+                                <p>No reviews yet. Be the first to write one!</p>
+                                <button class="write-review-btn mt-4">Write First Review</button>
                             </div>
-                            <div class="review-actions">
-                                <button class="action-btn">👍 247 Helpful</button>
-                                <button class="action-btn">💬 34 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
+                        {% endif %}
+                    </div>
 
-                        <!-- Review 2 -->
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="book-cover">📖</div>
-                                <div class="review-info">
-                                    <h3 class="book-title">Educated</h3>
-                                    <div class="book-author">by Tara Westover</div>
-                                    <div class="rating">
-                                        <div class="stars">★★★★★</div>
-                                        <span class="rating-value">5.0</span>
-                                    </div>
-                                    <div class="review-author">Reviewed by u/reader_jane</div>
-                                </div>
-                            </div>
-                            <div class="review-text">
-                                "This memoir is absolutely gripping from start to finish. Tara's story of breaking free from her isolated upbringing and pursuing education is inspiring and deeply moving. A must-read that challenges your perspective on freedom, family, and education."
-                            </div>
-                            <div class="review-actions">
-                                <button class="action-btn">👍 189 Helpful</button>
-                                <button class="action-btn">💬 28 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
-
-                        <!-- Review 3 -->
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="book-cover">📕</div>
-                                <div class="review-info">
-                                    <h3 class="book-title">The Silent Patient</h3>
-                                    <div class="book-author">by Alex Michaelides</div>
-                                    <div class="rating">
-                                        <div class="stars">★★★★</div>
-                                        <span class="rating-value">4.3</span>
-                                    </div>
-                                    <div class="review-author">Reviewed by u/mystery_fan</div>
-                                </div>
-                            </div>
-                            <div class="review-text">
-                                "A compelling psychological thriller with a twist that will leave you stunned. The unreliable narrator keeps you guessing until the very end. While some may find it predictable, the journey there is absolutely worth it. Great page-turner for thriller enthusiasts."
-                            </div>
-                            <div class="review-actions">
-                                <button class="action-btn">👍 156 Helpful</button>
-                                <button class="action-btn">💬 42 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
-
-                        <!-- Review 4 -->
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="book-cover">📗</div>
-                                <div class="review-info">
-                                    <h3 class="book-title">The Great Gatsby</h3>
-                                    <div class="book-author">by F. Scott Fitzgerald</div>
-                                    <div class="rating">
-                                        <div class="stars">★★★★★</div>
-                                        <span class="rating-value">4.8</span>
-                                    </div>
-                                    <div class="review-author">Reviewed by u/classic_reader</div>
-                                </div>
-                            </div>
-                            <div class="review-text">
-                                "A timeless masterpiece. Fitzgerald's prose is absolutely beautiful, and the exploration of wealth, love, and the American Dream is as relevant today as it was nearly a century ago. Essential reading for anyone who loves literature."
+                    <!-- Pagination -->
+                    {% if pagination and pagination.page %}
+                    <div class="text-center mt-8">
+                        {% if pagination.page > 1 %}
+                        <a href="?page={{ pagination.page - 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 mr-2">
+                            Previous
+                        </a>
+                        {% endif %}
+                        <span class="text-gray-600">Page {{ pagination.page }}</span>
+                        <a href="?page={{ pagination.page + 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 ml-2">
+                            Next
+                        </a>
+                    </div>
+                    {% endif %}
                             </div>
                             <div class="review-actions">
                                 <button class="action-btn">👍 312 Helpful</button>

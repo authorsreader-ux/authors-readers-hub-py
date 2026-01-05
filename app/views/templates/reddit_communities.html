@@ -372,99 +372,49 @@
                         <button class="tab-btn">Top</button>
                     </div>
 
-                    <!-- Posts Feed -->
-                    <div id="posts-feed">
-                        <!-- Post 1 -->
-                        <div class="post-card">
-                            <div class="post-meta">
-                                <span class="font-semibold text-blue-600">r/BookRecommendations</span>
-                                <span> • Posted by u/reader_jane • 2 hours ago</span>
-                            </div>
-                            <div class="post-title">What book changed how you think about life?</div>
-                            <div class="post-content">
-                                Just finished re-reading "Educated" by Tara Westover and it completely shifted my perspective on education and personal growth. I'd love to hear about books that had a similar impact on you...
-                            </div>
-                            <div class="post-actions">
-                                <div class="vote-count">
-                                    <button class="action-btn">👍</button>
-                                    <span>1.2k</span>
-                                    <button class="action-btn">👎</button>
+                    <!-- Subreddits List -->
+                    <div id="subreddits-list">
+                        {% if subreddits %}
+                            {% for subreddit in subreddits %}
+                            <div class="subreddit-card">
+                                <div class="subreddit-name">r/{{ subreddit.name }}</div>
+                                <div class="subreddit-desc">{{ subreddit.description or 'No description available' }}</div>
+                                <div class="subreddit-stats">
+                                    <div class="stat-item">
+                                        <span>👥 {{ subreddit.member_count }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>📝 {{ subreddit.post_count }}</span>
+                                    </div>
                                 </div>
-                                <button class="action-btn">💬 342 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
+                                <button class="btn-join" onclick="joinCommunity('{{ subreddit.id }}')">
+                                    {{ 'Joined' if subreddit.is_member else 'Join Community' }}
+                                </button>
                             </div>
-                        </div>
-
-                        <!-- Post 2 -->
-                        <div class="post-card">
-                            <div class="post-meta">
-                                <span class="font-semibold text-blue-600">r/SelfPublishing</span>
-                                <span> • Posted by u/indie_author • 1 day ago</span>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-8 text-gray-500">
+                                <p>No communities found. Create the first one!</p>
                             </div>
-                            <div class="post-title">Self-publishing tips for first-time authors</div>
-                            <div class="post-content">
-                                After publishing my first novel, I learned a LOT about formatting, cover design, and marketing. Here are my top 5 tips: 1) Invest in a good cover... 2) Use Beta readers... 3) Don't rush the process...
-                            </div>
-                            <div class="post-actions">
-                                <div class="vote-count">
-                                    <button class="action-btn">👍</button>
-                                    <span>856</span>
-                                    <button class="action-btn">👎</button>
-                                </div>
-                                <button class="action-btn">💬 128 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
-
-                        <!-- Post 3 -->
-                        <div class="post-card">
-                            <div class="post-meta">
-                                <span class="font-semibold text-blue-600">r/WritingCraft</span>
-                                <span> • Posted by u/storyteller_max • 3 days ago</span>
-                            </div>
-                            <div class="post-title">How to write compelling character development arcs</div>
-                            <div class="post-content">
-                                The key to character development is showing how external events force your character to confront their beliefs. Let me break down the framework I use for every protagonist...
-                            </div>
-                            <div class="post-actions">
-                                <div class="vote-count">
-                                    <button class="action-btn">👍</button>
-                                    <span>2.1k</span>
-                                    <button class="action-btn">👎</button>
-                                </div>
-                                <button class="action-btn">💬 412 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
-
-                        <!-- Post 4 -->
-                        <div class="post-card">
-                            <div class="post-meta">
-                                <span class="font-semibold text-blue-600">r/BookClub</span>
-                                <span> • Posted by u/club_organizer • 5 days ago</span>
-                            </div>
-                            <div class="post-title">Discussion: The Great Gatsby - Themes and Symbolism</div>
-                            <div class="post-content">
-                                This month's book club selection is "The Great Gatsby". Let's discuss the major themes: American Dream, class and social status, the past and nostalgia, and moral decay. What resonated most with you?
-                            </div>
-                            <div class="post-actions">
-                                <div class="vote-count">
-                                    <button class="action-btn">👍</button>
-                                    <span>634</span>
-                                    <button class="action-btn">👎</button>
-                                </div>
-                                <button class="action-btn">💬 189 Comments</button>
-                                <button class="action-btn">↗️ Share</button>
-                            </div>
-                        </div>
+                        {% endif %}
                     </div>
 
-                    <!-- Load More Button -->
+                    <!-- Pagination -->
+                    {% if pagination and pagination.pages > 1 %}
                     <div class="text-center mt-8">
-                        <button class="px-6 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50">
-                            Load More Posts
-                        </button>
+                        {% if pagination.page > 1 %}
+                        <a href="?page={{ pagination.page - 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 mr-2">
+                            Previous
+                        </a>
+                        {% endif %}
+                        <span class="text-gray-600">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+                        {% if pagination.page < pagination.pages %}
+                        <a href="?page={{ pagination.page + 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 ml-2">
+                            Next
+                        </a>
+                        {% endif %}
                     </div>
+                    {% endif %}
                 </div>
 
                 <!-- Sidebar -->
@@ -473,47 +423,25 @@
                     <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6">
                         <h3 class="font-bold text-lg mb-4">Featured Communities</h3>
                         
-                        <div class="subreddit-card">
-                            <div class="subreddit-name">r/BookRecommendations</div>
-                            <div class="subreddit-desc">Share and discover great books across all genres</div>
-                            <div class="subreddit-stats">
-                                <div class="stat-item">
-                                    <span>👥 48.2K</span>
+                        {% if subreddits %}
+                            {% for subreddit in subreddits[:3] %}
+                            <div class="subreddit-card">
+                                <div class="subreddit-name">r/{{ subreddit.name }}</div>
+                                <div class="subreddit-desc">{{ subreddit.description[:50] + '...' if subreddit.description and subreddit.description|length > 50 else subreddit.description or 'No description' }}</div>
+                                <div class="subreddit-stats">
+                                    <div class="stat-item">
+                                        <span>👥 {{ subreddit.member_count }}</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span>📝 {{ subreddit.post_count }}</span>
+                                    </div>
                                 </div>
-                                <div class="stat-item">
-                                    <span>📝 1.2K</span>
-                                </div>
+                                <button class="btn-join" onclick="joinCommunity('{{ subreddit.id }}')">Join Community</button>
                             </div>
-                            <button class="btn-join">Join Community</button>
-                        </div>
-
-                        <div class="subreddit-card">
-                            <div class="subreddit-name">r/WritingCraft</div>
-                            <div class="subreddit-desc">Learn and discuss writing techniques</div>
-                            <div class="subreddit-stats">
-                                <div class="stat-item">
-                                    <span>👥 32.5K</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span>📝 856</span>
-                                </div>
-                            </div>
-                            <button class="btn-join">Join Community</button>
-                        </div>
-
-                        <div class="subreddit-card">
-                            <div class="subreddit-name">r/SelfPublishing</div>
-                            <div class="subreddit-desc">Guide for indie authors publishing</div>
-                            <div class="subreddit-stats">
-                                <div class="stat-item">
-                                    <span>👥 21.8K</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span>📝 634</span>
-                                </div>
-                            </div>
-                            <button class="btn-join">Join Community</button>
-                        </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-gray-500 text-sm">No featured communities yet</p>
+                        {% endif %}
                     </div>
 
                     <!-- Advertisement -->
@@ -541,6 +469,28 @@
 </div>
 
 <script>
+    // Join community function
+    function joinCommunity(subredditId) {
+        fetch(`/api/v1/reddit/subreddits/${subredditId}/join`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('token')}`
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(data.message);
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Please log in to join communities');
+        });
+    }
+
     // Tab switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', function() {

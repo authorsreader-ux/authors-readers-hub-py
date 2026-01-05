@@ -221,3 +221,76 @@ class ReadingService:
         """
         lists = ReadingList.objects(user_id=user_id)
         return [l.to_dict() for l in lists]
+    
+    @staticmethod
+    def get_reading_progress(user_id: str, book_id: str):
+        """Get reading progress for a specific book.
+        
+        Args:
+            user_id: User ID
+            book_id: Book ID
+            
+        Returns:
+            Reading progress data or None
+        """
+        progress = ReadingProgress.objects(user_id=user_id, book_id=book_id).first()
+        return progress.to_dict() if progress else None
+    
+    @staticmethod
+    def get_user_stats(user_id: str):
+        """Get user's reading statistics.
+        
+        Args:
+            user_id: User ID
+            
+        Returns:
+            Dictionary with reading stats
+        """
+        # Get all reading progress records
+        all_progress = ReadingProgress.objects(user_id=user_id)
+        
+        # Calculate stats
+        total_books_started = all_progress.count()
+        books_completed = all_progress.filter(status='completed').count()
+        books_in_progress = all_progress.filter(status='reading').count()
+        
+        # Calculate total pages read
+        total_pages_read = sum(p.current_page for p in all_progress)
+        
+        # Get reading lists count
+        lists_count = ReadingList.objects(user_id=user_id).count()
+        
+        # Get bookmarks count
+        bookmarks_count = Bookmark.objects(user_id=user_id).count()
+        
+        return {
+            'total_books_started': total_books_started,
+            'books_completed': books_completed,
+            'books_in_progress': books_in_progress,
+            'total_pages_read': total_pages_read,
+            'reading_lists': lists_count,
+            'bookmarks': bookmarks_count
+        }
+    
+    @staticmethod
+    def get_recent_books(user_id: str, limit: int = 10):
+        """Get user's recently accessed books.
+        
+        Args:
+            user_id: User ID
+            limit: Maximum number of books to return
+            
+        Returns:
+            List of recent books with progress
+        """
+        recent_progress = ReadingProgress.objects(user_id=user_id).order_by('-updated_at').limit(limit)
+        
+        results = []
+        for progress in recent_progress:
+            book = Book.objects(id=progress.book_id).first()
+            if book:
+                book_data = book.to_dict()
+                book_data['progress'] = progress.to_dict()
+                results.append(book_data)
+        
+        return results

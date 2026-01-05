@@ -367,87 +367,69 @@
 
                     <!-- Authors List -->
                     <div id="authors-feed">
-                        <!-- Author 1 -->
-                        <div class="author-card">
-                            <div class="author-header">
-                                <div class="author-avatar">📖</div>
-                                <div class="author-info">
-                                    <h3 class="author-name">Sarah Mitchell</h3>
-                                    <div class="author-genre">Fantasy Author</div>
-                                    <div class="author-stats">
-                                        <div class="stat">
-                                            <span class="stat-value">5</span>
-                                            <span class="stat-label">Books</span>
-                                        </div>
-                                        <div class="stat">
-                                            <span class="stat-value">12.4K</span>
-                                            <span class="stat-label">Followers</span>
-                                        </div>
-                                        <div class="stat">
-                                            <span class="stat-value">4.8★</span>
-                                            <span class="stat-label">Rating</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="author-bio">
-                                Award-winning fantasy author specializing in epic world-building and complex character dynamics. Published with major publishers and currently working on her first self-published series.
-                            </div>
-                            <div class="author-tags">
-                                <span class="tag">Fantasy</span>
-                                <span class="tag">World-building</span>
-                                <span class="tag">Epic Novels</span>
-                                <span class="tag">Award Winner</span>
-                            </div>
-                            <div class="author-actions">
-                                <button class="btn-follow">Follow</button>
-                                <button class="btn-message">Message</button>
-                            </div>
-                        </div>
-
-                        <!-- Author 2 -->
-                        <div class="author-card">
-                            <div class="author-header">
-                                <div class="author-avatar">✍️</div>
-                                <div class="author-info">
-                                    <h3 class="author-name">Marcus Chen</h3>
-                                    <div class="author-genre">Science Fiction & Thriller Author</div>
-                                    <div class="author-stats">
-                                        <div class="stat">
-                                            <span class="stat-value">8</span>
-                                            <span class="stat-label">Books</span>
-                                        </div>
-                                        <div class="stat">
-                                            <span class="stat-value">28.9K</span>
-                                            <span class="stat-label">Followers</span>
-                                        </div>
-                                        <div class="stat">
-                                            <span class="stat-value">4.7★</span>
-                                            <span class="stat-label">Rating</span>
+                        {% if authors %}
+                            {% for author in authors %}
+                            <div class="author-card">
+                                <div class="author-header">
+                                    <div class="author-avatar">✍️</div>
+                                    <div class="author-info">
+                                        <h3 class="author-name">{{ author.name }}</h3>
+                                        <div class="author-genre">{{ author.genre or 'Author' }}</div>
+                                        <div class="author-stats">
+                                            <div class="stat">
+                                                <span class="stat-value">{{ author.books_count or 0 }}</span>
+                                                <span class="stat-label">Books</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-value">{{ author.followers_count or 0 }}</span>
+                                                <span class="stat-label">Followers</span>
+                                            </div>
+                                            <div class="stat">
+                                                <span class="stat-value">{{ "%.1f"|format(author.rating or 0) }}★</span>
+                                                <span class="stat-label">Rating</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                                <div class="author-bio">
+                                    {{ author.bio or 'No bio available' }}
+                                </div>
+                                {% if author.tags %}
+                                <div class="author-tags">
+                                    {% for tag in author.tags[:4] %}
+                                    <span class="tag">{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <div class="author-actions">
+                                    <button class="btn-follow" onclick="followAuthor('{{ author.id }}')">Follow</button>
+                                    <button class="btn-message" onclick="messageAuthor('{{ author.id }}')">Message</button>
+                                </div>
                             </div>
-                            <div class="author-bio">
-                                Bestselling science fiction author with a passion for exploring near-future scenarios and technological implications. Also writes psychological thrillers with twist endings.
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-12 text-gray-500">
+                                <p>No authors found.</p>
                             </div>
-                            <div class="author-tags">
-                                <span class="tag">Science Fiction</span>
-                                <span class="tag">Thriller</span>
-                                <span class="tag">Bestselling</span>
-                                <span class="tag">Tech Enthusiast</span>
-                            </div>
-                            <div class="author-actions">
-                                <button class="btn-follow">Follow</button>
-                                <button class="btn-message">Message</button>
-                            </div>
-                        </div>
+                        {% endif %}
+                    </div>
 
-                        <!-- Author 3 -->
-                        <div class="author-card">
-                            <div class="author-header">
-                                <div class="author-avatar">📚</div>
-                                <div class="author-info">
+                    <!-- Pagination -->
+                    {% if pagination and pagination.pages > 1 %}
+                    <div class="text-center mt-8">
+                        {% if pagination.page > 1 %}
+                        <a href="?page={{ pagination.page - 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 mr-2">
+                            Previous
+                        </a>
+                        {% endif %}
+                        <span class="text-gray-600">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+                        {% if pagination.page < pagination.pages %}
+                        <a href="?page={{ pagination.page + 1 }}" class="px-4 py-2 border border-blue-500 text-blue-600 rounded font-semibold hover:bg-blue-50 ml-2">
+                            Next
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                                     <h3 class="author-name">Emma Rodriguez</h3>
                                     <div class="author-genre">Contemporary Romance & Literary Fiction</div>
                                     <div class="author-stats">

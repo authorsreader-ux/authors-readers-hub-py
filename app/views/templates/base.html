@@ -114,6 +114,51 @@
         .dark ::-webkit-scrollbar-thumb {
             background: #4B5563;
         }
+        
+        /* Global Responsive Utilities */
+        @media (max-width: 640px) {
+            .responsive-text-sm {
+                font-size: 0.875rem;
+            }
+            
+            .responsive-padding-sm {
+                padding: 1rem;
+            }
+            
+            /* Hide on mobile */
+            .hidden-mobile {
+                display: none !important;
+            }
+        }
+        
+        @media (min-width: 641px) and (max-width: 1024px) {
+            /* Hide on tablet */
+            .hidden-tablet {
+                display: none !important;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            /* Hide on desktop */
+            .hidden-desktop {
+                display: none !important;
+            }
+        }
+        
+        /* Touch-friendly interactive elements */
+        @media (hover: none) and (pointer: coarse) {
+            button, a, .clickable {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+        
+        /* Prevent text size adjustment on mobile */
+        body {
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
     </style>
     
     {% block extra_css %}{% endblock %}

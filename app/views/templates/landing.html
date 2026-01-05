@@ -398,6 +398,139 @@ body {
     color: #5f6368;
     font-size: 12px;
 }
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .role-cards {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+    }
+    
+    .nav-center {
+        width: 100%;
+        order: 3;
+        margin-top: 12px;
+        justify-content: center;
+        gap: 20px;
+    }
+    
+    .hero {
+        padding: 60px 20px;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero p {
+        font-size: 18px;
+    }
+    
+    .features-section {
+        padding: 60px 20px;
+    }
+    
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .role-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 12px;
+    }
+    
+    .logo {
+        font-size: 20px;
+    }
+    
+    .nav-center {
+        gap: 12px;
+        font-size: 13px;
+    }
+    
+    .nav-right {
+        gap: 8px;
+    }
+    
+    .btn-signin, .btn-signup {
+        padding: 6px 16px;
+        font-size: 13px;
+    }
+    
+    .hero {
+        padding: 40px 16px;
+    }
+    
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .btn-large {
+        width: 100%;
+        padding: 14px 24px;
+    }
+    
+    .features-section {
+        padding: 40px 16px;
+    }
+    
+    .features-section h2 {
+        font-size: 28px;
+    }
+    
+    .feature-card {
+        padding: 20px;
+    }
+    
+    .role-section {
+        padding: 40px 16px;
+    }
+    
+    .role-section h2 {
+        font-size: 28px;
+    }
+    
+    .role-card {
+        padding: 20px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
 </style>
 {% endblock %}
 

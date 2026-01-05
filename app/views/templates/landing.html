@@ -1,0 +1,575 @@
+{% extends 'base.html' %}
+
+{% block title %}Authors Hub - Connect, Create, Share{% endblock %}
+
+{% block extra_css %}
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fff;
+}
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.nav-center {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-center a {
+    color: #202124;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-center a:hover {
+    color: #4285f4;
+}
+
+.nav-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-signin {
+    padding: 8px 24px;
+    background: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    color: #3c4043;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-signin:hover {
+    background: #f8f9fa;
+    border-color: #d3d3d3;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-signup {
+    padding: 8px 24px;
+    background: #4285f4;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-signup:hover {
+    background: #357ae8;
+}
+
+/* Hero Section */
+.hero {
+    flex: 1;
+    padding: 80px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.hero h1 {
+    font-size: 56px;
+    font-weight: 500;
+    color: #202124;
+    margin-bottom: 16px;
+    max-width: 800px;
+}
+
+.hero p {
+    font-size: 24px;
+    color: #5f6368;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-large-primary {
+    background: #4285f4;
+    color: white;
+}
+
+.btn-large-primary:hover {
+    background: #357ae8;
+}
+
+.btn-large-secondary {
+    background: white;
+    color: #4285f4;
+    border: 2px solid #4285f4;
+}
+
+.btn-large-secondary:hover {
+    background: #f0f7ff;
+}
+
+/* Features Section */
+.features {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.features-title h2 {
+    font-size: 36px;
+    color: #202124;
+    margin-bottom: 16px;
+}
+
+.features-title p {
+    font-size: 18px;
+    color: #5f6368;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.feature-card {
+    padding: 32px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.feature-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    color: #202124;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #5f6368;
+    line-height: 1.6;
+}
+
+/* Roles Section */
+.roles {
+    padding: 80px 20px;
+    background: #f9f9f9;
+}
+
+.roles-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.roles-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.roles-title h2 {
+    font-size: 36px;
+    color: #202124;
+    margin-bottom: 16px;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.role-card {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    border: 2px solid #dadce0;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.role-card:hover {
+    border-color: #4285f4;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+}
+
+.role-card.featured {
+    border-color: #4285f4;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+    transform: scale(1.02);
+}
+
+.role-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #4285f4;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.role-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.role-card h3 {
+    font-size: 22px;
+    color: #202124;
+    margin-bottom: 12px;
+}
+
+.role-card p {
+    color: #5f6368;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.role-card ul {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.role-card li {
+    color: #5f6368;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.role-card li:before {
+    content: "✓ ";
+    color: #34a853;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.role-cta {
+    display: flex;
+    gap: 8px;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    background: white;
+    color: #4285f4;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.role-btn:hover {
+    background: #f0f7ff;
+    border-color: #4285f4;
+}
+
+.role-btn.primary {
+    background: #4285f4;
+    color: white;
+    border-color: #4285f4;
+}
+
+.role-btn.primary:hover {
+    background: #357ae8;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #dadce0;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+}
+
+.footer-section h4 {
+    font-size: 14px;
+    color: #202124;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #5f6368;
+    text-decoration: none;
+    font-size: 13px;
+    display: block;
+    padding: 4px 0;
+    transition: color 0.2s;
+}
+
+.footer-section a:hover {
+    color: #4285f4;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #dadce0;
+    color: #5f6368;
+    font-size: 12px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <!-- Navigation -->
+    <div class="navbar">
+        <a href="/" class="logo">📚 Authors Hub</a>
+        <div class="nav-center">
+            <a href="#features">Features</a>
+            <a href="#roles">Roles</a>
+            <a href="#community">Community</a>
+        </div>
+        <div class="nav-right">
+            <a href="/login" class="btn-signin">Sign in</a>
+            <a href="/signup" class="btn-signup">Sign up</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Authors Hub</h1>
+        <p>Connect with readers, share your writing, and build your author community</p>
+        <div class="hero-cta">
+            <a href="/signup" class="btn-large btn-large-primary">Create Account</a>
+            <a href="/signup" class="btn-large btn-large-secondary">Learn More</a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features" id="features">
+        <div class="features-title">
+            <h2>Everything You Need</h2>
+            <p>Powerful tools for authors, readers, and book lovers</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Read & Discuss</h3>
+                <p>Browse thousands of books, join reading communities, and discuss with fellow readers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✍️</div>
+                <h3>Share Your Writing</h3>
+                <p>Publish your work, get feedback, and connect directly with your audience.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Reviews & Ratings</h3>
+                <p>Share your thoughts on books and help others discover great reads.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❓</div>
+                <h3>Ask & Answer</h3>
+                <p>Get expert advice and share your knowledge with the community.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏘️</div>
+                <h3>Join Communities</h3>
+                <p>Find communities based on your interests and engage with like-minded people.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📢</div>
+                <h3>Advertise Your Work</h3>
+                <p>Promote your books and writing to a targeted audience of book lovers.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roles Section -->
+    <div class="roles" id="roles">
+        <div class="roles-container">
+            <div class="roles-title">
+                <h2>Choose Your Path</h2>
+                <p>Pick a role that matches your goals</p>
+            </div>
+            <div class="roles-grid">
+                <!-- Free User -->
+                <div class="role-card">
+                    <div class="role-icon">👤</div>
+                    <h3>Free Reader</h3>
+                    <p>Perfect for discovering books and engaging with the community at no cost.</p>
+                    <ul>
+                        <li>Browse all communities</li>
+                        <li>Answer Q&A questions</li>
+                        <li>Comment on posts</li>
+                        <li>View all reviews</li>
+                        <li>Follow authors</li>
+                    </ul>
+                    <div class="role-cta">
+                        <a href="/signup" class="role-btn">Get Started Free</a>
+                    </div>
+                </div>
+
+                <!-- Subscriber -->
+                <div class="role-card featured">
+                    <div class="role-badge">Most Popular</div>
+                    <div class="role-icon">⭐</div>
+                    <h3>Subscriber</h3>
+                    <p>Unlock the full reading experience with premium features and benefits.</p>
+                    <ul>
+                        <li>Everything in Free</li>
+                        <li>Create community posts</li>
+                        <li>Create Q&A questions</li>
+                        <li>Volunteer as reviewer</li>
+                        <li>Access premium content</li>
+                    </ul>
+                    <div class="role-cta">
+                        <a href="/signup" class="role-btn primary">Subscribe Now</a>
+                    </div>
+                </div>
+
+                <!-- Author -->
+                <div class="role-card">
+                    <div class="role-icon">✍️</div>
+                    <h3>Verified Author</h3>
+                    <p>The ultimate platform for sharing your work and connecting with readers.</p>
+                    <ul>
+                        <li>Everything in Subscriber</li>
+                        <li>Upload your writings</li>
+                        <li>Advertise books</li>
+                        <li>Author badge</li>
+                        <li>Direct reader contact</li>
+                    </ul>
+                    <div class="role-cta">
+                        <a href="/signup" class="role-btn">Apply as Author</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#community">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Authors Hub. All rights reserved.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

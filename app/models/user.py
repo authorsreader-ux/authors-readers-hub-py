@@ -30,6 +30,8 @@ class User(BaseDocument):
     avatar_url = StringField(max_length=255)
     is_active = BooleanField(default=True)
     is_admin = BooleanField(default=False)
+    is_verified_author = BooleanField(default=False)
+    user_role = StringField(default="free", max_length=20)  # free, subscriber, author
     last_login = DateTimeField()
     
     meta = {

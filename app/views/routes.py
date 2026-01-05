@@ -12,7 +12,22 @@ views_bp = Blueprint('views', __name__, template_folder='templates')
 @views_bp.route('/')
 def index():
     """Render the homepage"""
+    return render_template('landing.html')
+
+@views_bp.route('/home')
+def home():
+    """Render the old home page for logged in users"""
     return render_template('home.html')
+
+@views_bp.route('/login')
+def login():
+    """Render the login page"""
+    return render_template('login.html')
+
+@views_bp.route('/signup')
+def signup():
+    """Render the signup page"""
+    return render_template('signup.html')
 
 
 @views_bp.route('/library')

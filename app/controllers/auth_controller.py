@@ -21,7 +21,9 @@ def register():
             "email": "john@example.com",
             "password": "SecurePass123!",
             "first_name": "John",
-            "last_name": "Doe"
+            "last_name": "Doe",
+            "user_role": "free|subscriber|author",
+            "author_code": "code_if_author"
         }
     
     Returns:
@@ -42,6 +44,8 @@ def register():
             password=data["password"],
             first_name=data.get("first_name", ""),
             last_name=data.get("last_name", ""),
+            user_role=data.get("user_role", "free"),
+            author_code=data.get("author_code"),
         )
         
         access_token = create_access_token(identity=user.id)
@@ -50,6 +54,7 @@ def register():
         return jsonify({
             "message": "User registered successfully",
             "user": user.to_dict(),
+            "user_role": user.user_role,
             "access_token": access_token,
             "refresh_token": refresh_token,
         }), 201
@@ -67,7 +72,7 @@ def login():
     
     Expected JSON:
         {
-            "username": "john_doe",
+            "email": "john@example.com or username",
             "password": "SecurePass123!"
         }
     
@@ -77,11 +82,11 @@ def login():
     try:
         data = request.get_json()
         
-        if not data.get("username") or not data.get("password"):
-            raise ValidationError("Username and password are required")
+        if not data.get("email") or not data.get("password"):
+            raise ValidationError("Email/username and password are required")
         
         user = AuthService.authenticate_user(
-            username=data["username"],
+            username=data["email"],
             password=data["password"],
         )
         
@@ -91,6 +96,7 @@ def login():
         return jsonify({
             "message": "Login successful",
             "user": user.to_dict(),
+            "user_role": user.user_role,
             "access_token": access_token,
             "refresh_token": refresh_token,
         }), 200

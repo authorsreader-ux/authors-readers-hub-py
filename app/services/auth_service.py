@@ -14,7 +14,7 @@ class AuthService:
     """Service for authentication operations."""
     
     @staticmethod
-    def register_user(username: str, email: str, password: str, first_name: str = "", last_name: str = "") -> User:
+    def register_user(username: str, email: str, password: str, first_name: str = "", last_name: str = "", user_role: str = "free", author_code: str = None) -> User:
         """Register a new user.
         
         Args:
@@ -23,6 +23,8 @@ class AuthService:
             password: Plain text password
             first_name: User's first name
             last_name: User's last name
+            user_role: User role (free, subscriber, author)
+            author_code: Author verification code for verified authors
             
         Returns:
             Created user instance
@@ -42,25 +44,35 @@ class AuthService:
         if User.objects(email=email).first():
             raise ConflictError("Email already registered")
         
+        # Verify author code if user role is author
+        is_verified_author = False
+        if user_role == "author":
+            if not author_code or author_code != "AUTHOR_VERIFIED_2026":  # Simple verification code
+                raise ValidationError("Invalid author verification code")
+            is_verified_author = True
+        
         # Create user
         user = User(
             username=username,
             email=email,
             first_name=first_name,
             last_name=last_name,
+            user_role=user_role,
+            is_verified_author=is_verified_author,
         )
         user.set_password(password)
         user.save()
         
-        # Create free subscription by default
+        # Create subscription based on role
+        subscription_tier = SubscriptionTier.PREMIUM.value if user_role == "subscriber" else SubscriptionTier.FREE.value
         subscription = Subscription(
             user_id=str(user.id),
-            tier=SubscriptionTier.FREE.value,
+            tier=subscription_tier,
             status="active",
         )
         subscription.save()
         
-        logger.info(f"User registered: {username}")
+        logger.info(f"User registered: {username} (role: {user_role})")
         return user
     
     @staticmethod

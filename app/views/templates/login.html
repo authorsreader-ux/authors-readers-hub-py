@@ -1,0 +1,417 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In - Authors Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #fff;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #202124;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #1f2937;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 360px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-header h1 {
+    font-size: 28px;
+    font-weight: 400;
+    color: #202124;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #5f6368;
+    font-size: 14px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #202124;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4285f4;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(66, 133, 244, 0.3);
+}
+
+.form-group input::placeholder {
+    color: #9aa0a6;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    margin-top: 24px;
+    align-items: center;
+}
+
+.form-actions-left {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-secondary {
+    padding: 10px 24px;
+    background: #f8f9fa;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    color: #3c4043;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #f8f9fa;
+    border-color: #d3d3d3;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    padding: 10px 24px;
+    background: #4285f4;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: #357ae8;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+    background: #2d5bdb;
+}
+
+.forgot-password {
+    color: #4285f4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #5f6368;
+}
+
+.signup-link a {
+    color: #4285f4;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    background: #fce8e6;
+    color: #c5221f;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.success-message {
+    background: #e6f4ea;
+    color: #137752;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.success-message.show {
+    display: block;
+}
+
+.footer {
+    padding: 16px 20px;
+    border-top: 1px solid #dadce0;
+    background: #f9f9f9;
+    font-size: 13px;
+    color: #70757a;
+    display: flex;
+    gap: 24px;
+}
+
+.footer a {
+    color: #70757a;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.demo-credentials {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #5f6368;
+}
+
+.demo-credentials h4 {
+    color: #202124;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.demo-credentials p {
+    margin: 4px 0;
+    font-family: monospace;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            📚 Authors Hub
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+        </div>
+    </div>
+
+    <!-- Main Login Content -->
+    <div class="main-content">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Sign in</h1>
+                <p>to continue to Authors Hub</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email or username</label>
+                    <input 
+                        type="text" 
+                        id="email" 
+                        name="email" 
+                        placeholder="you@example.com or username" 
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your password" 
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div style="display: flex; align-items: center; margin-top: 16px;">
+                    <input type="checkbox" id="rememberMe" name="rememberMe" style="margin-right: 8px;">
+                    <label for="rememberMe" style="font-size: 13px; color: #5f6368; margin: 0;">Remember me</label>
+                </div>
+
+                <div class="form-actions">
+                    <div class="form-actions-left">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='/'">
+                            Back
+                        </button>
+                        <a href="/forgot-password" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        Next
+                    </button>
+                </div>
+            </form>
+
+            <div class="signup-link">
+                Don't have an account? <a href="/signup">Create one</a>
+            </div>
+
+            <div class="demo-credentials">
+                <h4>Demo Credentials</h4>
+                <p><strong>Free User:</strong> demo@free.com / Password: Demo@1234</p>
+                <p><strong>Subscriber:</strong> demo@subscriber.com / Password: Demo@1234</p>
+                <p><strong>Author:</strong> demo@author.com / Password: Demo@1234</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <a href="#language">English</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#help">Help</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        errorMessage.classList.remove('show');
+        successMessage.classList.remove('show');
+
+        try {
+            const response = await fetch('/api/v1/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email,
+                    password,
+                    remember_me: rememberMe
+                })
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                errorMessage.textContent = error.error || 'Login failed';
+                errorMessage.classList.add('show');
+            } else {
+                const data = await response.json();
+                // Store token
+                localStorage.setItem('token', data.access_token);
+                localStorage.setItem('user_role', data.user_role);
+                
+                if (rememberMe) {
+                    localStorage.setItem('rememberMe', 'true');
+                }
+
+                // Redirect to communities
+                successMessage.textContent = 'Login successful! Redirecting...';
+                successMessage.classList.add('show');
+                
+                setTimeout(() => {
+                    window.location.href = '/communities';
+                }, 1000);
+            }
+        } catch (error) {
+            errorMessage.textContent = 'An error occurred. Please try again.';
+            errorMessage.classList.add('show');
+        }
+    });
+</script>
+
+{% endblock %}
